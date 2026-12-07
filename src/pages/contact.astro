@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PersonAvatar from '../components/PersonAvatar.astro';
+import { loadYaml, type PeopleData } from '../lib/data';
+
+const people = loadYaml<PeopleData>('people.yml');
+const [jenkins, moffitt] = people.directors;
+---
+
+<BaseLayout
+  title="Contact — 808 Light Labs"
+  current="/contact/"
+  darkroom={true}
+  navAccent="#EDEAE3"
+>
+  <main>
+    <section class="dr-hero">
+      <div class="wrap--wide">
+        <span class="kicker" style="color: var(--dr-text-3);">CONTACT</span>
+        <h1>Collaborate, license, or join the lab.</h1>
+        <p class="hero-intro">
+          Case Western Reserve University · Department of Biomedical Engineering · Cleveland, OH
+        </p>
+      </div>
+    </section>
+
+    <div class="wrap--wide body-wrap">
+      <section class="section">
+        <div class="sec-label">PRINCIPAL INVESTIGATORS</div>
+        <div class="pi-grid">
+          <article class="pi-col pi-col--both">
+            <div class="pi-layout">
+              <PersonAvatar person={jenkins} size={104} variant="portrait" />
+              <div class="pi-copy">
+                <div class="pillar-label">
+                  <span class="dot dot--t" aria-hidden="true"></span>
+                  <span class="dot dot--i" aria-hidden="true"></span>
+                  <span>THERAPY &amp; IMAGING</span>
+                </div>
+                <h2>{jenkins.name}</h2>
+                <p class="role">{jenkins.role}</p>
+                <div class="pi-actions">
+                  <a class="email-link" href={`mailto:${jenkins.email}`}>{jenkins.email} →</a>
+                  {jenkins.orcid && (
+                    <a class="meta-link" href={jenkins.orcid} target="_blank" rel="noopener noreferrer">
+                      ORCID ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pi-col pi-col--therapy">
+            <div class="pi-layout">
+              <PersonAvatar person={moffitt} size={104} variant="portrait" />
+              <div class="pi-copy">
+                <div class="pillar-label">
+                  <span class="dot dot--t" aria-hidden="true"></span>
+                  <span>LIGHT AS THERAPY</span>
+                </div>
+                <h2>{moffitt.name}</h2>
+                <p class="role">{moffitt.role}</p>
+                <div class="pi-actions">
+                  <a class="email-link email-link--t" href={`mailto:${moffitt.email}`}>{moffitt.email} →</a>
+                  {moffitt.orcid && (
+                    <a class="meta-link" href={moffitt.orcid} target="_blank" rel="noopener noreferrer">
+                      ORCID ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--last">
+        <div class="sec-label">INQUIRIES</div>
+        <div class="inquiry-grid">
+          <article class="inquiry-col">
+            <div class="pillar-label">
+              <span>PROSPECTIVE TRAINEES</span>
+            </div>
+            <h3>Join 808 Light Labs</h3>
+            <p>
+              We recruit PhD and MD-PhD students through CWRU Biomedical Engineering and welcome postdoctoral researchers
+              and undergraduates across both pillars.
+            </p>
+            <a class="action-link" href="/people/">See current team &amp; focus areas →</a>
+          </article>
+
+          <article class="inquiry-col">
+            <div class="pillar-label">
+              <span>INDUSTRY &amp; IP</span>
+            </div>
+            <h3>Licensing &amp; commercialization</h3>
+            <p>
+              Interested in licensing tSNIP, optical clearing, or imaging platforms, or partnering with OpsiClear? Reach
+              CWRU Technology Transfer or explore our patent portfolio.
+            </p>
+            <a class="action-link" href="/patents-companies/">Patents &amp; Companies →</a>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .dr-hero {
+    padding: 56px 0 44px;
+    border-bottom: 1px solid var(--dr-line);
+  }
+
+  .dr-hero h1 {
+    margin: 16px 0 18px;
+    color: #FFFFFF;
+    font-size: clamp(38px, 4.4vw, 56px);
+    line-height: 1.01;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+  }
+
+  .dr-hero .hero-intro {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--dr-text-2);
+    max-width: 66ch;
+  }
+
+  .body-wrap {
+    padding-top: 12px;
+    padding-bottom: 92px;
+  }
+
+  .section {
+    padding: 52px 0;
+    border-bottom: 1px solid var(--dr-line);
+  }
+
+  .section--last {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .sec-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dr-faint);
+    margin-bottom: 28px;
+  }
+
+  .pillar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--dr-muted);
+  }
+
+  .pi-grid,
+  .inquiry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+  }
+
+  .pi-col {
+    border-top: 2px solid var(--dr-line);
+    padding-top: 28px;
+  }
+
+  .pi-col--both {
+    border-image: linear-gradient(90deg, var(--therapy-on-dark) 0%, var(--imaging-on-dark) 100%) 1;
+  }
+
+  .pi-col--therapy {
+    border-top-color: var(--therapy-on-dark);
+  }
+
+  .pi-layout {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .pi-copy h2 {
+    margin: 8px 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+
+  .role {
+    margin: 0 0 20px;
+    font-size: 14.5px;
+    color: var(--dr-text-3);
+    line-height: 1.5;
+  }
+
+  .pi-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 18px;
+  }
+
+  .email-link {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--imaging-on-dark);
+    text-decoration: none;
+  }
+
+  .email-link--t {
+    color: var(--therapy-on-dark);
+  }
+
+  .email-link:hover {
+    text-decoration: underline;
+  }
+
+  .meta-link {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--dr-muted);
+    text-decoration: none;
+  }
+
+  .meta-link:hover {
+    color: #FFFFFF;
+  }
+
+  .inquiry-col {
+    border-top: 1px solid var(--dr-line);
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .inquiry-col h3 {
+    margin: 2px 0 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .inquiry-col p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--dr-text-2);
+    max-width: 54ch;
+  }
+
+  .action-link {
+    margin-top: auto;
+    padding-top: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--dr-text);
+    text-decoration: none;
+  }
+
+  .action-link:hover {
+    color: var(--therapy-on-dark);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .pi-grid,
+    .inquiry-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pi-layout {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>

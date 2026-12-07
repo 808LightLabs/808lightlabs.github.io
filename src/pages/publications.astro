@@ -1,0 +1,320 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadYaml, formatAuthorsHtml, type Publication } from '../lib/data';
+
+const publications = loadYaml<Publication[]>('publications.yml');
+
+const topics = Array.from(
+  new Set(publications.map((p) => p.topic).filter((t): t is string => Boolean(t)))
+).sort();
+
+const initialYears = Array.from(new Set(publications.map((p) => p.year))).sort((a, b) => b - a);
+---
+
+<BaseLayout title="Publications — 808 Light Labs" current="/publications/" navAccent="#A78BFA">
+  <main>
+    <section class="page-hero" style="--hero-accent: var(--imaging-on-dark);">
+      <div class="wrap">
+        <span class="kicker" style="color: var(--imaging-on-dark);">PUBLICATIONS</span>
+        <h1>Two decades of work with light.</h1>
+        <p class="hero-intro">
+          Peer-reviewed papers and preprints from the lab and our collaborators. Lab members are in <strong>bold</strong>.
+        </p>
+        <nav class="jump-row" aria-label="External publication profiles">
+          <a
+            class="jump-pill"
+            href="https://scholar.google.com/citations?user=wqdSyFYAAAAJ"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Scholar ↗
+          </a>
+          <a
+            class="jump-pill"
+            href="https://orcid.org/0000-0002-8908-5383"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ORCID ↗
+          </a>
+          <a
+            class="jump-pill"
+            href="https://pubmed.ncbi.nlm.nih.gov/?term=Jenkins+MW%5BAuthor%5D+Case+Western"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            PubMed ↗
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="wrap body-wrap">
+      <section class="all-sec">
+        <div class="all-head">
+          <h2>All publications</h2>
+          <span class="count-label" id="pub-count">Over 100 papers</span>
+        </div>
+
+        <div class="controls">
+          <div class="controls-top">
+            <label class="search-wrap">
+              <span class="sr-only">Search titles, authors and journals</span>
+              <input id="pub-search" type="search" placeholder="Search titles, authors and journals" />
+            </label>
+            <select id="pub-topic" aria-label="Filter by topic">
+              <option value="all">All topics</option>
+              {topics.map((t) => <option value={t}>{t}</option>)}
+            </select>
+            <label class="led-toggle">
+              <input type="checkbox" id="pub-led" />
+              <span>Lab-led only</span>
+            </label>
+          </div>
+          <div class="pill-row" role="group" aria-label="Filter by pillar">
+            <button class="pill" type="button" data-pub-pillar="all" aria-pressed="true">All</button>
+            <button class="pill" type="button" data-pub-pillar="Therapy" aria-pressed="false">Light as Therapy</button>
+            <button class="pill" type="button" data-pub-pillar="Imaging" aria-pressed="false">Imaging with Light</button>
+          </div>
+        </div>
+
+        <div id="pub-empty" class="empty-state" hidden>
+          No papers match. Try a different search or clear the filters.
+        </div>
+
+        <div id="pub-list">
+          {
+            initialYears.map((year) => (
+              <div class="year-group" data-year-group={year}>
+                <h3 class="year-heading">{year}</h3>
+                <div class="ruled-list">
+                  {publications
+                    .filter((p) => p.year === year)
+                    .map((p) => (
+                      <article
+                        class="ruled-row pub-entry"
+                        data-pub-row
+                        data-year={p.year}
+                        data-pillar={p.pillar}
+                        data-topic={p.topic || ''}
+                        data-led={String(Boolean(p.lab_led))}
+                        data-text={`${p.title} ${p.venue} ${p.topic || ''} ${p.program || ''} ${p.authors}`.toLowerCase()}
+                      >
+                        <div class="pub-entry-head">
+                          <span class:list={['chip', p.pillar === 'Therapy' ? 'chip--therapy' : 'chip--imaging']}>
+                            {p.topic || p.pillar}
+                          </span>
+                          {!p.lab_led && <span class="chip">· Collaboration</span>}
+                          {p.note && <span class="star-note">★ {p.note}</span>}
+                        </div>
+                        <h4 class="pub-entry-title">{p.title}</h4>
+                        <p class="pub-entry-authors" set:html={formatAuthorsHtml(p.authors)} />
+                        <div class="pub-entry-foot">
+                          <span>
+                            <em>{p.venue}</em> · {p.year}
+                          </span>
+                          <div class="pub-links">
+                            {p.doi && (
+                              <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">
+                                DOI ↗
+                              </a>
+                            )}
+                            {p.pmid && (
+                              <a
+                                href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                PubMed ↗
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="show-more-wrap">
+          <button id="show-all-btn" class="btn-outline" type="button" hidden>
+            Show earlier years (2005–2021)
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('pub-search') as HTMLInputElement | null;
+  const topicSelect = document.getElementById('pub-topic') as HTMLSelectElement | null;
+  const ledCheckbox = document.getElementById('pub-led') as HTMLInputElement | null;
+  const pillarBtns = document.querySelectorAll('[data-pub-pillar]');
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-pub-row]')];
+  const yearGroups = [...document.querySelectorAll<HTMLElement>('[data-year-group]')];
+  const emptyEl = document.getElementById('pub-empty');
+  const countEl = document.getElementById('pub-count');
+  const showAllBtn = document.getElementById('show-all-btn') as HTMLButtonElement | null;
+
+  let activePillar = 'all';
+  let expandedAll = false;
+  const INITIAL_MIN_YEAR = 2022;
+
+  function applyFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const topic = topicSelect?.value || 'all';
+    const ledOnly = Boolean(ledCheckbox?.checked);
+    const isUnfiltered = activePillar === 'all' && topic === 'all' && !ledOnly && !q;
+
+    let matched = 0;
+    let hiddenOlder = 0;
+    rows.forEach((row) => {
+      const p = row.dataset.pillar || '';
+      const t = row.dataset.topic || '';
+      const led = row.dataset.led === 'true';
+      const txt = row.dataset.text || '';
+      const year = Number(row.dataset.year || 0);
+
+      const hit =
+        (activePillar === 'all' || p === activePillar) &&
+        (topic === 'all' || t === topic) &&
+        (!ledOnly || led) &&
+        (!q || txt.includes(q));
+
+      if (hit) {
+        matched += 1;
+        const hideByYear = isUnfiltered && !expandedAll && year < INITIAL_MIN_YEAR;
+        if (hideByYear) hiddenOlder += 1;
+        row.hidden = hideByYear;
+      } else {
+        row.hidden = true;
+      }
+    });
+
+    yearGroups.forEach((grp) => {
+      const hasVisible = [...grp.querySelectorAll<HTMLElement>('[data-pub-row]')].some((r) => !r.hidden);
+      grp.hidden = !hasVisible;
+    });
+
+    if (emptyEl) emptyEl.hidden = matched > 0;
+    if (countEl) {
+      countEl.textContent = isUnfiltered
+        ? 'Over 100 papers'
+        : `${matched} ${matched === 1 ? 'paper' : 'papers'}`;
+    }
+    if (showAllBtn) {
+      showAllBtn.hidden = !(isUnfiltered && !expandedAll && hiddenOlder > 0);
+      showAllBtn.textContent = 'Show earlier years (2005–2021)';
+    }
+  }
+
+  pillarBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activePillar = (btn as HTMLElement).dataset.pubPillar || 'all';
+      pillarBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      applyFilter();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilter);
+  topicSelect?.addEventListener('change', applyFilter);
+  ledCheckbox?.addEventListener('change', applyFilter);
+  showAllBtn?.addEventListener('click', () => {
+    expandedAll = true;
+    applyFilter();
+  });
+
+  applyFilter();
+</script>
+
+<style>
+  .body-wrap { padding-top: 44px; padding-bottom: 72px; }
+  .all-sec h2 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 22px;
+  }
+  .all-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .count-label { font-family: var(--mono); font-size: 13px; color: var(--ink-5); }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .controls-top { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .search-wrap { flex: 1; min-width: 240px; }
+  .search-wrap input, #pub-topic {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14.5px;
+  }
+  .search-wrap input:focus, #pub-topic:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+  #pub-topic { width: auto; min-width: 210px; }
+  .led-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    cursor: pointer;
+  }
+
+  .year-group { margin-bottom: 40px; }
+  .year-heading {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--ink-5);
+    margin: 0 0 12px;
+  }
+  .pub-entry { padding: 20px 0; }
+  .pub-entry-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .star-note { font-family: var(--mono); font-size: 11.5px; color: var(--therapy); font-weight: 500; }
+  .pub-entry-title { margin: 0 0 6px; font-size: 18.5px; font-weight: 600; line-height: 1.38; letter-spacing: -0.01em; }
+  .pub-entry-authors { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-3); }
+  .pub-entry-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-5);
+  }
+  .pub-links { display: flex; gap: 16px; font-family: var(--mono); font-size: 12px; }
+  .pub-links a { color: var(--ink); font-weight: 500; text-decoration: none; }
+  .pub-links a:hover { color: var(--imaging); text-decoration: underline; }
+
+  .show-more-wrap { margin-top: 28px; text-align: center; }
+  .empty-state {
+    color: var(--ink-5);
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (max-width: 960px) {
+    .selected-grid { grid-template-columns: 1fr; }
+  }
+</style>

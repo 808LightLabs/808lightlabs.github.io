@@ -1,0 +1,477 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TechBand from '../components/TechBand.astro';
+import PersonAvatar from '../components/PersonAvatar.astro';
+import PipelineTable from '../components/PipelineTable.astro';
+import {
+  loadYaml,
+  type ProgramsData,
+  type ToolsData,
+  type PeopleData,
+} from '../lib/data';
+
+const programs = loadYaml<ProgramsData>('programs.yml').therapy;
+const tools = loadYaml<ToolsData>('tools.yml');
+const people = loadYaml<PeopleData>('people.yml');
+
+const therapyTeam = [
+  ...people.directors,
+  ...people.groups.flatMap((g) => g.people).filter((p) => p.pillar === 'T' || p.pillar === 'B'),
+];
+---
+
+<BaseLayout title="Light as Therapy — 808 Light Labs" current="/therapy/" navAccent="#FB923C">
+  <main>
+    <section class="page-hero page-hero--split" style="--hero-accent: var(--therapy-on-dark);">
+      <div class="wrap">
+        <div class="page-hero-grid">
+          <div>
+            <span class="kicker" style="color: var(--therapy-on-dark);">LIGHT AS THERAPY</span>
+            <h1>Light that relieves pain, protects neural tissue and strengthens cancer therapy.</h1>
+            <p class="hero-intro">
+              We use precisely dosed near-infrared light, without drugs, to change how nerves and cells behave.{' '}
+              <strong>tSNIP</strong> quiets the nerve fibers that carry pain while sparing touch and movement.{' '}
+              <strong>Photobiomodulation</strong> aims to protect the injured spinal cord and the brain, and to make
+              CAR-T cells more metabolically fit so they last longer against cancer. We model how light travels through
+              tissue and build the devices that bring each therapy to patients.
+            </p>
+            <div class="byline">
+              <div class="byline-avatars">
+                <img src="/assets/people/michael-jenkins.jpg" alt="Dr. Michael Jenkins" />
+                <img src="/assets/people/michael-moffitt.jpg" alt="Dr. Michael Moffitt" />
+              </div>
+              <span>
+                Co-directed by <a href="/people/"><strong>Dr. Michael Jenkins</strong></a> and{' '}
+                <a href="/people/"><strong>Dr. Michael Moffitt</strong></a>
+              </span>
+            </div>
+          </div>
+
+          <figure class="hero-fig">
+            <div class="glow-card">
+              <img
+                src="/assets/media/therapy/mester-origins.png"
+                alt="Photobiomodulation, from its origins to its uses. Left, a portrait of Dr. Endre Mester, who first reported effects of low-power laser light in 1968. Middle, stimulating favorable physiologic effects (1) and selectively silencing small C-fiber axons (2). Right, therapeutic opportunities across disease states."
+              />
+            </div>
+            <figcaption>
+              Since Dr. Endre Mester's first reports in 1968, the right dose of light has been shown to do two kinds of
+              things: stimulate favorable effects such as healing and energy production (1), which our photobiomodulation
+              program builds on, and selectively silence the small fibers that carry pain (2), the basis of tSNIP.
+            </figcaption>
+          </figure>
+        </div>
+
+        <nav class="jump-row" aria-label="Jump to section">
+          <a class="jump-pill" href="#tsnip">tSNIP</a>
+          <a class="jump-pill" href="#photobiomodulation">Photobiomodulation</a>
+          <a class="jump-pill" href="#applications">Where light can help</a>
+          <a class="jump-pill" href="#pipeline">Path to patients</a>
+          <a class="jump-pill" href="#milestones">Earlier milestones</a>
+        </nav>
+      </div>
+    </section>
+
+    {programs.map((program, idx) => <TechBand program={program} reverse={idx % 2 === 1} />)}
+
+    <section class="band band--apps" id="applications">
+      <div class="wrap">
+        <span class="kicker" style="color: var(--therapy);">CLINICAL DIRECTIONS</span>
+        <h2>Where light can help</h2>
+        <div class="apps-grid">
+          {
+            tools.therapy_applications.map((app) => (
+              <article class="card app-card">
+                <div class="app-tags">
+                  <span class="app-prog-tag">{app.program}</span>
+                  <span class="chip">{app.stage}</span>
+                </div>
+                <h3>{app.title}</h3>
+                <p>{app.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="pipeline">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <span class="kicker" style="color: var(--therapy);">TRANSLATION</span>
+            <h2>On the path to patients</h2>
+          </div>
+          <a href="/patents-companies/" class="band-link">Patents &amp; companies →</a>
+        </div>
+        <PipelineTable rows={tools.pipeline} />
+      </div>
+    </section>
+
+    <section class="band" id="milestones">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <span class="kicker" style="color: var(--ink-5);">PAST WORK</span>
+            <h2>Earlier therapy milestones</h2>
+          </div>
+          <a href="/publications/" class="band-link">All publications →</a>
+        </div>
+        <p class="band-sub">
+          Earlier optical pacing and thermal infrared neuromodulation discoveries from the lab.
+        </p>
+        <div class="milestones-grid">
+          {
+            tools.therapy_milestones.map((m) => (
+              <article class="card milestone-card">
+                <span class="chip chip--therapy">{m.kind}</span>
+                <h3>{m.name}</h3>
+                <p>{m.desc}</p>
+                {m.videos && m.videos.length > 0 && (
+                  <div class="milestone-videos" data-milestone-videos>
+                    <div class="mv-stage">
+                      {m.videos.map((v, idx) => (
+                        <video
+                          src={v.src}
+                          poster={v.poster}
+                          autoplay={idx === 0}
+                          muted
+                          playsinline
+                          controls
+                          hidden={idx !== 0}
+                          data-mv-item
+                          aria-label={v.alt}
+                        />
+                      ))}
+                    </div>
+                    <div class="mv-pills" role="group" aria-label={`Select ${m.name} video`}>
+                      {m.videos.map((v, idx) => (
+                        <button
+                          type="button"
+                          class="mv-pill"
+                          data-mv-btn
+                          aria-pressed={idx === 0 ? 'true' : 'false'}
+                        >
+                          ▶ {v.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {m.slides && m.slides.length > 0 && (
+                  <div class="milestone-slides" data-auto-gallery>
+                    <div class="ms-stage">
+                      {m.slides.map((s, idx) => (
+                        <img
+                          src={s.src}
+                          alt={s.alt}
+                          class:list={['ms-slide', { active: idx === 0 }]}
+                          data-auto-slide
+                          loading="lazy"
+                        />
+                      ))}
+                    </div>
+                    <div class="mv-pills" role="group" aria-label={`Select ${m.name} figure`}>
+                      {m.slides.map((s, idx) => (
+                        <button
+                          type="button"
+                          class="mv-pill"
+                          data-auto-btn
+                          aria-pressed={idx === 0 ? 'true' : 'false'}
+                        >
+                          {s.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {m.image && (
+                  <div class="milestone-slides">
+                    <div class="ms-stage ms-stage--single">
+                      <img src={m.image.src} alt={m.image.alt} loading="lazy" />
+                    </div>
+                  </div>
+                )}
+                {(m.credit || (m.credits && m.credits.length > 0)) && (
+                  <p class="milestone-credit">
+                    {m.credits && m.credits.length > 0 ? (
+                      m.credits.map((c, idx) => (
+                        <>
+                          {idx > 0 && ' · '}
+                          {c.url ? (
+                            <a href={c.url} target="_blank" rel="noopener noreferrer">
+                              {c.label} ↗
+                            </a>
+                          ) : (
+                            c.label
+                          )}
+                        </>
+                      ))
+                    ) : m.credit_url ? (
+                      <a href={m.credit_url} target="_blank" rel="noopener noreferrer">
+                        {m.credit} ↗
+                      </a>
+                    ) : (
+                      m.credit
+                    )}
+                    {m.license && (
+                      <>
+                        {' · '}
+                        {m.license_url ? (
+                          <a href={m.license_url} target="_blank" rel="noopener noreferrer">
+                            {m.license}
+                          </a>
+                        ) : (
+                          m.license
+                        )}
+                      </>
+                    )}
+                  </p>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="team">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <span class="kicker" style="color: var(--therapy);">PEOPLE</span>
+            <h2>Therapy team</h2>
+          </div>
+          <a href="/people/" class="band-link">Everyone in the lab →</a>
+        </div>
+        <div class="team-grid">
+          {
+            therapyTeam.map((person) => (
+              <div class="card team-mini">
+                <PersonAvatar person={person} size={58} />
+                <div>
+                  <strong>{person.name}</strong>
+                  <div class="team-role">{person.role}</div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline src="/scripts/gallery.js"></script>
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-milestone-videos]').forEach((root) => {
+    const vids = [...root.querySelectorAll<HTMLVideoElement>('[data-mv-item]')];
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-mv-btn]')];
+    if (!vids.length) return;
+    let current = 0;
+
+    const show = (next: number, playNow = true) => {
+      current = (next + vids.length) % vids.length;
+      vids.forEach((v, i) => {
+        const active = i === current;
+        v.hidden = !active;
+        if (active) {
+          v.currentTime = 0;
+          if (playNow && !reduceMotion) v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === current)));
+    };
+
+    btns.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+    vids.forEach((v, i) => {
+      v.addEventListener('ended', () => {
+        if (i === current) show(current + 1, true);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-auto-gallery]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-auto-slide]')];
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-auto-btn]')];
+    if (slides.length < 2) return;
+    let idx = 0;
+    let paused = false;
+
+    const show = (next: number) => {
+      idx = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+    };
+
+    btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', () => { paused = false; });
+
+    if (!reduceMotion) {
+      setInterval(() => {
+        if (!paused) show(idx + 1);
+      }, 4500);
+    }
+  });
+</script>
+
+<style>
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    font-size: 15px;
+    color: var(--dr-text-2);
+  }
+  .byline a { color: #FFFFFF; text-decoration: none; }
+  .byline a:hover { text-decoration: underline; }
+  .byline-avatars { display: flex; }
+  .byline-avatars img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--dr-bg);
+  }
+  .byline-avatars img + img { margin-left: -10px; }
+
+  .hero-fig { margin: 0; }
+  .hero-fig figcaption {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--dr-text-3);
+  }
+
+  .band { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .band--apps { background: var(--therapy-band); }
+  .band h2 { font-size: 32px; font-weight: 700; letter-spacing: -0.025em; margin: 10px 0 22px; }
+  .band-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .band-link { color: var(--therapy); font-weight: 600; text-decoration: none; }
+  .band-link:hover { text-decoration: underline; }
+  .band-sub { color: var(--ink-4); margin: -12px 0 24px; font-size: 17px; }
+
+  .apps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .app-card:hover { border-color: var(--therapy); }
+  .app-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .app-prog-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--therapy-tag-bg);
+    color: var(--therapy-tag-fg);
+  }
+  .app-card h3 { margin: 0 0 8px; font-size: 20px; }
+  .app-card p { margin: 0; font-size: 15px; color: var(--ink-3); }
+
+  .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tool-card:hover { border-color: var(--therapy); }
+  .tool-card h3 { margin: 12px 0 6px; font-size: 17px; }
+  .tool-card p { margin: 0; font-size: 14.5px; color: var(--ink-4); }
+
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .milestones-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .milestone-card { display: flex; flex-direction: column; }
+  .milestone-card:hover { border-color: var(--therapy); }
+  .milestone-card h3 { margin: 12px 0 8px; font-size: 20px; }
+  .milestone-card p { margin: 0; font-size: 14.5px; color: var(--ink-3); }
+  .milestone-credit {
+    margin-top: auto !important;
+    padding-top: 14px;
+    font-family: var(--mono);
+    font-size: 11.5px !important;
+  }
+  .milestone-credit a { color: var(--therapy); text-decoration: none; }
+  .milestone-credit a:hover { text-decoration: underline; }
+  .milestone-videos { margin-top: 16px; }
+  .mv-stage {
+    background: #CECECE;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+  .mv-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .mv-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .mv-pill {
+    border: 1px solid var(--line-2);
+    background: var(--bg);
+    color: var(--ink-4);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mv-pill[aria-pressed="true"] {
+    background: var(--therapy);
+    border-color: var(--therapy);
+    color: #FFFFFF;
+  }
+  .milestone-slides { margin-top: 16px; }
+  .ms-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .ms-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+  .ms-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ms-stage--single {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+  .ms-stage--single img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .team-mini { display: flex; align-items: center; gap: 14px; padding: 16px; }
+  .team-mini:hover { border-color: var(--therapy); }
+  .team-role { font-size: 13.5px; color: var(--ink-5); }
+
+  @media (max-width: 1024px) {
+    .apps-grid, .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid, .milestones-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .apps-grid, .tools-grid, .team-grid, .milestones-grid { grid-template-columns: 1fr; }
+  }
+</style>

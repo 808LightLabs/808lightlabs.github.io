@@ -1,0 +1,158 @@
+# Resources page data for 808 Light Labs
+# Edit this file to add new repositories, protocols, datasets, or facility links.
+# Once you create the lab GitHub organization (e.g., https://github.com/808LightLabs),
+# add its URL to `lab_github` below to activate the hero link automatically.
+
+lab_github: "https://github.com/808LightLabs"
+
+software:
+  - name: bit2bit
+    pillar: Imaging
+    kind: Code · NeurIPS 2024
+    desc: >-
+      Self-supervised 1-bit single-photon (SPAD) video reconstruction (ssunet), paired with SPAD512S data-loading
+      and sampling utilities.
+    authors: Yehe Liu, Michael W. Jenkins & collaborators
+    links:
+      - { label: Project page, url: "https://lyehe.github.io/bit2bit/" }
+      - { label: Code (ssunet), url: "https://github.com/lyehe/ssunet" }
+      - { label: spadtools, url: "https://github.com/lyehe/spadtools" }
+      - { label: spadsampler, url: "https://github.com/lyehe/spadsampler" }
+
+  - name: Noise Guided Splatting
+    pillar: Imaging
+    kind: Code · NeurIPS 2025
+    desc: >-
+      Training strategy and Surface Opacity Score (SOS) that eliminates false transparency in 3D Gaussian splatting
+      reconstructions of opaque objects. Built with OpsiClear.
+    authors: Aly El Hakie, Yiren Lu, Yu Yin, Michael W. Jenkins, Yehe Liu
+    links:
+      - { label: Project page, url: "https://opsiclear.github.io/ngs/" }
+      - { label: GitHub, url: "https://github.com/OpsiClear/noise_guided_splatting" }
+      - { label: gsply (PLY loader), url: "https://github.com/OpsiClear/gsply" }
+
+  - name: Corneal nerve whorl metrics
+    pillar: Imaging
+    kind: Code · TVST 2024
+    desc: >-
+      Automated algorithm extracting seven quantitative metrics of the spiral whorl structure in the corneal
+      sub-basal nerve plexus.
+    authors: Maryse Lapierre-Landry, Eric Y. Lu, Matthew T. McPheeters, Michael W. Jenkins & collaborators
+    links:
+      - { label: GitHub, url: "https://github.com/mlapierrelandry/whorl-metrics" }
+      - { label: Paper (TVST · PMC), url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11636656/" }
+
+  - name: Corneal blink reflex analysis
+    pillar: Imaging
+    kind: Code · J. Neurosci. Methods 2026
+    desc: >-
+      Automated blink-detection and analysis pipeline for optogenetic stimulation of TRPV1-lineage corneal
+      afferents in transgenic mice.
+    authors: Ki-Soo Jeong, Matthew T. McPheeters, Eric Y. Lu, Michael W. Jenkins, Carl Y. Saab & collaborators
+    links:
+      - { label: GitHub, url: "https://github.com/k-s-jeong/corneal-blink-analysis" }
+      - { label: Paper (JNM), url: "https://doi.org/10.1016/j.jneumeth.2026.110952" }
+
+  - name: 3D-MUSE & NerveTracker
+    pillar: Imaging
+    kind: Code · Sci. Rep. 2022 · JBO 2024
+    desc: >-
+      Python/Qt/VTK toolkit for serial block-face 3D-MUSE acquisition, image preprocessing, segmentation, and
+      microscopic nerve-fiber tracking.
+    authors: Chaitanya Kolluru, James M. Seckler, David L. Wilson, Michael W. Jenkins
+    links:
+      - { label: NerveTracker, url: "https://github.com/ckolluru/NerveTracker" }
+      - { label: 3D-MUSE-acquire, url: "https://github.com/ckolluru/3D-MUSE-acquire" }
+      - { label: 3D-MUSE-segment, url: "https://github.com/ckolluru/3D-MUSE-segment" }
+      - { label: Paper (JBO), url: "https://doi.org/10.1117/1.JBO.29.7.076501" }
+
+  - name: Human vagus nerve 3D segmentation
+    pillar: Imaging
+    kind: Code · J. Neural Eng. 2026
+    desc: >-
+      Anatomy-aware neural networks for automated 3D segmentation of human vagus nerve fascicles and epineurium
+      from micro-CT volumes.
+    authors: J. Zhang, Maryse Lapierre-Landry, Michael W. Jenkins, David L. Wilson, Nicole A. Pelot, Andrew J. Shoffstall
+    links:
+      - { label: GitHub (Shofflab), url: "https://github.com/Shofflab/vagus-nerve-3d-segmentation" }
+      - { label: Paper (JNE), url: "https://doi.org/10.1088/1741-2552/ae33f6" }
+
+  - name: stMCP
+    pillar: Imaging
+    kind: Software & Data · BMC Bioinformatics 2026
+    desc: >-
+      Model Context Protocol (MCP) server built on Scanpy and Squidpy enabling local, natural-language spatial
+      transcriptomics workflows across Xenium, MERSCOPE, and CosMx datasets. Includes sample corneal Xenium data
+      on Zenodo.
+    authors: Jordan J. Smith, Xi Wang, Matthew T. McPheeters, Michael W. Jenkins & collaborators
+    links:
+      - { label: Zenodo (code & sample data), url: "https://doi.org/10.5281/zenodo.21082916" }
+      - { label: Paper (BMC Bioinformatics), url: "https://doi.org/10.1186/s12859-026-06693-9" }
+
+protocols:
+  - name: Imaging peripheral nerve tissue with 3D-MUSE
+    pillar: Imaging
+    kind: Protocols.io · 3D-MUSE
+    desc: >-
+      Step-by-step protocol for glycol methacrylate (GMA) resin embedding and serial block-face 3D-MUSE imaging
+      of peripheral nerves.
+    links:
+      - { label: Protocols.io (DOI), url: "https://dx.doi.org/10.17504/protocols.io.n2bvj3nkplk5/v1" }
+      - { label: Paper (Sci. Rep.), url: "https://doi.org/10.1038/s41598-022-14166-1" }
+
+  - name: Dissecting & measuring cadaveric human vagus nerves (REVA #5)
+    pillar: Imaging
+    kind: Protocols.io · SPARC / REVA
+    desc: >-
+      Standardized dissection, anatomical landmarking, and measurement protocol for human vagus nerve specimens
+      developed for the NIH SPARC REVA consortium.
+    links:
+      - { label: Protocols.io (DOI), url: "https://dx.doi.org/10.17504/protocols.io.yxmvmb976g3p/v1" }
+
+  - name: LIMPID optical clearing & whole-mount 3D FISH
+    pillar: Imaging
+    kind: Protocols.io · 3D FISH
+    desc: >-
+      Step-by-step protocol for simple, single-step, lipid-preserving aqueous refractive-index matching (LIMPID)
+      paired with whole-mount 3D fluorescence in situ hybridization (FISH) imaging in intact tissues.
+    links:
+      - { label: Protocols.io (v2), url: "https://dx.doi.org/10.17504/protocols.io.kxygxyy2dl8j/v2" }
+      - { label: Paper (J. Biophotonics · PMC), url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12342960/" }
+      - { label: 3D Virtual Histology (2026), url: "https://doi.org/10.1016/j.jtos.2026.09.001" }
+
+  - name: Pocket MUSE smartphone fluorescence microscope
+    pillar: Imaging
+    kind: Open Hardware · Comm. Biol. 2021
+    desc: >-
+      Compact, affordable smartphone-based ultraviolet surface excitation microscope for slide-free histology of
+      thick tissues.
+    links:
+      - { label: Paper (Comm. Biol.), url: "https://doi.org/10.1038/s42003-021-01860-5" }
+
+facilities:
+  - name: CWRU Light Microscopy Imaging Core (LMIC)
+    pillar: Imaging
+    kind: Core Facility · Directed by Dr. Jenkins
+    desc: >-
+      School of Medicine core facility offering cleared-tissue & lattice light-sheet, STED super-resolution,
+      confocal, whole-slide scanning, and spatial-omics platforms (10x Xenium & Bruker CosMx).
+    links:
+      - { label: CWRU Core Page, url: "https://case.edu/research/resources-facilities/core-research-facilities/light-microscopy-imaging-core" }
+      - { label: Equipment & iLab, url: "https://cwru.corefacilities.org/sc/4215/light-microscopy-imaging-core/?tab=equipment" }
+
+  - name: Cleveland FES Center
+    pillar: Therapy
+    kind: Research Consortium
+    desc: >-
+      Translational neuromodulation alliance across CWRU, Cleveland VA, MetroHealth, University Hospitals, and
+      Cleveland Clinic where both Dr. Jenkins and Dr. Moffitt are investigators.
+    links:
+      - { label: fescenter.org, url: "https://fescenter.org/" }
+
+  - name: COSMIIC
+    pillar: Therapy
+    kind: Open Hardware Platform
+    desc: >-
+      Open-source, modular implantable neuromodulation system powering our implantable tSNIP knee-pain device.
+    links:
+      - { label: cosmiic.org, url: "https://cosmiic.org/" }

@@ -1,0 +1,441 @@
+---
+import type { Program } from '../lib/data';
+
+interface Props {
+  program: Program;
+  reverse?: boolean;
+}
+
+const { program, reverse = false } = Astro.props;
+const tint = program.tint || '#FBFAF7';
+const chipBg = program.chip || '#F2EFF6';
+const chipFg = program.chip_fg || '#4A4656';
+---
+
+<section
+  class="tech-band"
+  id={program.id}
+  style={`--band-accent:${program.accent};--band-tint:${tint};--band-chip:${chipBg};--band-chip-fg:${chipFg};`}
+>
+  <div class="wrap">
+    <div class:list={['tech-grid', { 'tech-grid--reverse': reverse }]}>
+      <div class="tech-copy">
+        <div class="tech-head">
+          <span class="tech-num">{program.num}</span>
+          <span class="kicker" style={`color:${program.accent};`}>{program.kicker}</span>
+        </div>
+        <h2>{program.name}</h2>
+        <p class="tech-line">{program.line}</p>
+        <p class="tech-body">{program.body}</p>
+
+        <div class="tech-list-head">{program.list_head}</div>
+        <div class="ruled-list">
+          {
+            program.items.map((item) => (
+              <div class="ruled-row tech-item">
+                <span class="tech-chip">{item.kind}</span>
+                <div>
+                  {item.href ? (
+                    <a href={item.href} class="tech-item-link">
+                      <strong>{item.name}</strong>
+                    </a>
+                  ) : (
+                    <strong>{item.name}</strong>
+                  )}{' '}
+                  — <span class="muted">{item.desc}</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="tech-media">
+        {
+          program.media.length > 0 ? (
+            <div class="gallery" data-gallery>
+              <div class="gallery-stage">
+                {program.media.length > 1 && (
+                  <>
+                    <button class="nav-arrow nav-arrow--prev" type="button" data-prev aria-label="Previous figure">
+                      ‹
+                    </button>
+                    <button class="nav-arrow nav-arrow--next" type="button" data-next aria-label="Next figure">
+                      ›
+                    </button>
+                  </>
+                )}
+
+                {
+                  program.media.map((m, idx) => (
+                    <figure class="gallery-item" data-item hidden={idx !== 0}>
+                      <div class:list={['media-frame', { 'media-frame--dark': m.type === 'video' && !m.light_bg }]}>
+                        {m.type === 'video' ? (
+                          <div class="video-wrap">
+                            <video
+                              src={m.src}
+                              poster={m.poster}
+                              autoplay={idx === 0}
+                              muted
+                              loop
+                              playsinline
+                              controls
+                              aria-label={m.alt}
+                            />
+                          </div>
+                        ) : (
+                          <img
+                            src={m.src}
+                            alt={m.alt}
+                            loading="lazy"
+                            style={m.max_height ? `max-height:${m.max_height}px;` : undefined}
+                          />
+                        )}
+                      </div>
+                      <figcaption>
+                        <p>
+                          {m.type === 'video' && <span class="movie-tag">▶ MOVIE</span>}
+                          {m.caption}
+                        </p>
+                        {(m.credit || m.license) && (
+                          <p class="credit-line">
+                            {m.credit && (
+                              <>
+                                From{' '}
+                                {m.credit_url ? (
+                                  <a href={m.credit_url} target="_blank" rel="noopener noreferrer">
+                                    {m.credit}
+                                  </a>
+                                ) : (
+                                  m.credit
+                                )}
+                              </>
+                            )}
+                            {m.license && (
+                              <>
+                                {m.credit ? ', ' : ''}
+                                {m.license_url ? (
+                                  <a href={m.license_url} target="_blank" rel="noopener noreferrer">
+                                    {m.license}
+                                  </a>
+                                ) : (
+                                  m.license
+                                )}
+                              </>
+                            )}
+                            .
+                          </p>
+                        )}
+                      </figcaption>
+                    </figure>
+                  ))
+                }
+              </div>
+
+              {program.media.length > 1 && (
+                <div class="gallery-bar">
+                  <span class="gallery-pos" data-pos>1 / {program.media.length}</span>
+                  <div class="gallery-thumbs" data-thumbs>
+                    {program.media.map((m, idx) => (
+                      <button
+                        type="button"
+                        class="thumb-btn"
+                        data-thumb
+                        aria-label={`View figure ${idx + 1}`}
+                        aria-pressed={idx === 0 ? 'true' : 'false'}
+                      >
+                        {m.type === 'video' ? (
+                          m.poster ? <img src={m.poster} alt="" /> : <span>▶</span>
+                        ) : (
+                          <img src={m.src} alt="" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div class="media-pending card">
+              <span class="kicker" style={`color:${program.accent};`}>Media slot</span>
+              <p>
+                Figures for <strong>{program.name}</strong> will appear here once added to{' '}
+                <code>public/assets/media/</code>.
+              </p>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    {program.papers.length > 0 && (
+      <div class="key-papers">
+        <div class="tech-list-head">KEY {program.papers.length === 1 ? 'PAPER' : 'PAPERS'}</div>
+        <div class="key-papers-grid">
+          {program.papers.map((p) => (
+            <a
+              class="key-paper-card"
+              href={p.doi ? `https://doi.org/${p.doi}` : '/publications/'}
+              target={p.doi ? '_blank' : undefined}
+              rel={p.doi ? 'noopener noreferrer' : undefined}
+            >
+              <span class="kp-meta">{p.year} · {p.venue}</span>
+              <strong>{p.title}</strong>
+              {p.note && <span class="kp-note">{p.note}</span>}
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .tech-band {
+    padding: 68px 0;
+    background: var(--band-tint);
+    border-top: 4px solid var(--band-accent);
+    border-bottom: 1px solid var(--line);
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .tech-grid--reverse .tech-copy {
+    order: 2;
+  }
+  .tech-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .tech-num {
+    font-family: var(--mono);
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 0.9;
+    color: var(--band-accent);
+  }
+  .tech-copy h2 {
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 6px 0 12px;
+    color: var(--ink);
+  }
+  .tech-line {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .tech-body {
+    color: var(--ink-3);
+    margin: 0 0 26px;
+    font-size: 16.5px;
+  }
+  .tech-list-head {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-5);
+    margin-bottom: 10px;
+  }
+  .tech-item {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 15px;
+  }
+  .tech-chip {
+    display: inline-block;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--band-chip);
+    color: var(--band-chip-fg);
+    font-weight: 500;
+  }
+  .tech-item-link {
+    color: var(--band-accent);
+    text-decoration: none;
+  }
+  .tech-item-link:hover {
+    text-decoration: underline;
+  }
+  .muted { color: var(--ink-4); }
+
+  .gallery {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .gallery-stage {
+    position: relative;
+  }
+  .nav-arrow {
+    position: absolute;
+    top: 38%;
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-2);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+  .nav-arrow:hover {
+    border-color: var(--band-accent);
+    color: var(--band-accent);
+  }
+  .nav-arrow--prev { left: 10px; }
+  .nav-arrow--next { right: 10px; }
+
+  .gallery-item { margin: 0; }
+  .media-frame {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .media-frame--dark {
+    background: #050507;
+    border-color: var(--dr-line);
+  }
+  .media-frame img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .media-frame video {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .video-wrap { position: relative; width: 100%; }
+  .movie-tag {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  figcaption p {
+    margin: 14px 0 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink-4);
+  }
+  .credit-line {
+    font-family: var(--mono);
+    font-size: 12px !important;
+    color: var(--ink-5) !important;
+  }
+  .credit-line a { color: var(--band-accent); }
+
+  .gallery-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .gallery-pos {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-5);
+  }
+  .gallery-thumbs { display: flex; gap: 8px; }
+  .thumb-btn {
+    width: 56px;
+    height: 40px;
+    padding: 0;
+    border: 2.5px solid var(--line);
+    border-radius: 8px;
+    background: #08080A;
+    color: #FFFFFF;
+    cursor: pointer;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .thumb-btn[aria-pressed="true"] {
+    border-color: var(--band-accent);
+  }
+  .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+  .media-pending {
+    border-style: dashed;
+    color: var(--ink-5);
+    font-size: 15px;
+  }
+
+  .key-papers { margin-top: 32px; }
+  .key-papers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .key-paper-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.4;
+    transition: border-color 0.15s ease;
+  }
+  .key-paper-card:hover {
+    border-color: var(--band-accent);
+  }
+  .kp-meta {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-5);
+  }
+  .kp-note {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--band-accent);
+  }
+
+  @media (max-width: 920px) {
+    .tech-grid { grid-template-columns: 1fr; }
+    .tech-grid--reverse .tech-copy { order: 0; }
+  }
+</style>

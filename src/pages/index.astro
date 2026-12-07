@@ -1,0 +1,359 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadYaml, type Publication } from '../lib/data';
+
+const publications = loadYaml<Publication[]>('publications.yml');
+const featuredPapers = publications.filter((p) => p.featured && p.year >= 2026);
+---
+
+<BaseLayout title="808 Light Labs — Light for therapy and imaging" current="/" darkroom={true}>
+  <main>
+    <section class="wrap--wide hero">
+      <div class="hero-glow" aria-hidden="true">
+        <img src="/assets/logo-808.svg" alt="" />
+      </div>
+      <div class="hero-text">
+        <h1>
+          Light that heals.<br />
+          <span>Light that reveals.</span>
+        </h1>
+        <p>
+          At Case Western Reserve, we use near-infrared light to quiet pain and protect neural tissue, and we image
+          biology across dimensions, from 2D spatial gene maps to 3D and 4D views of whole embryos and single nerve
+          endings.
+        </p>
+      </div>
+    </section>
+
+    <div class="hero-spacer" aria-hidden="true"></div>
+
+    <section class="wrap--wide pillars" aria-label="Research pillars">
+      <article class="pillar">
+        <div class="kicker" style="color: var(--therapy-on-dark);">LIGHT AS THERAPY</div>
+        <h2>Relieve pain. Protect neural tissue. Strengthen cancer therapy.</h2>
+        <p>
+          tSNIP blocks the small fibers that carry pain while touch and movement keep working. Photobiomodulation aims
+          to protect the injured spinal cord and brain, and to make CAR-T cells fitter.
+        </p>
+        <div class="glow-card">
+          <img
+            src="/assets/media/therapy/tsnip-delivery-card.jpg"
+            alt="Three ways to deliver tSNIP: implanted, through a thin probe, or through the skin"
+          />
+        </div>
+        <a class="pillar-link" style="color: var(--therapy-on-dark);" href="/therapy/">Explore therapy →</a>
+      </article>
+
+      <article class="pillar">
+        <div class="kicker" style="color: var(--imaging-on-dark);">IMAGING WITH LIGHT</div>
+        <h2>See structure, function and genes, in intact tissue.</h2>
+        <p>
+          Gaussian splatting, spatial transcriptomics, whole-mount 3D imaging and calcium imaging, powered by our own
+          image processing and AI.
+        </p>
+        <div class="fade pillar-video-wrap">
+          <video
+            src="/assets/media/imaging/limpid-s4.mp4"
+            poster="/assets/media/imaging/limpid-s4-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            aria-label="Whole quail embryo in 3D"
+          />
+        </div>
+        <a class="pillar-link" style="color: var(--imaging-on-dark);" href="/imaging/">Explore imaging →</a>
+      </article>
+    </section>
+
+    <section class="wrap--wide bench">
+      <h2>From the bench</h2>
+      <div class="bench-grid">
+        <figure class="bench-item">
+          <div class="fade">
+            <video
+              src="/assets/media/imaging/calcium-6x.mp4"
+              poster="/assets/media/imaging/calcium-6x-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              aria-label="Calcium imaging of corneal nerves"
+            />
+          </div>
+          <figcaption>
+            <span class="dot">●</span> Corneal nerves firing in a living mouse (6× speed).
+          </figcaption>
+        </figure>
+
+        <figure class="bench-item">
+          <div class="fade">
+            <video
+              src="/assets/media/imaging/4dgs-twins.mp4"
+              poster="/assets/media/imaging/4dgs-twins-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              aria-label="4D Gaussian splat"
+            />
+          </div>
+          <figcaption>
+            <span class="dot">●</span> A 4D Gaussian splat, explorable from any angle. OpsiClear.
+          </figcaption>
+        </figure>
+
+        <figure class="bench-item">
+          <div class="fade">
+            <video
+              src="/assets/media/imaging/limpid-s1.mp4"
+              poster="/assets/media/imaging/limpid-s1-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              aria-label="Fly-through of a cleared brain section"
+            />
+          </div>
+          <figcaption>
+            <span class="dot">●</span> Flying through a cleared mouse brain section.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap--wide papers">
+      <div class="papers-head">
+        <h2>Recent papers</h2>
+        <a href="/publications/">All publications →</a>
+      </div>
+      {
+        featuredPapers.map((p) => (
+          <a
+            class="paper-row"
+            href={p.doi ? `https://doi.org/${p.doi}` : '/publications/'}
+            target={p.doi ? '_blank' : undefined}
+            rel={p.doi ? 'noopener noreferrer' : undefined}
+          >
+            <span class="y">{p.year}</span>
+            <span class="t">{p.title}</span>
+            <span class="v">{p.venue}</span>
+          </a>
+        ))
+      }
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: 40px;
+    min-height: 640px;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    right: -60px;
+    top: -40px;
+    width: 760px;
+    height: 760px;
+    pointer-events: none;
+  }
+
+  .hero-glow img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-text {
+    position: relative;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-top: 80px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(50px, 7vw, 96px);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+  }
+
+  .hero h1 span {
+    color: var(--dr-muted);
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--dr-text-2);
+    max-width: 600px;
+  }
+
+  .hero-spacer {
+    height: 72px;
+  }
+
+  .pillars {
+    padding-bottom: 96px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .pillar h2 {
+    margin: 0;
+    font-size: clamp(32px, 3.2vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .pillar p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--dr-text-2);
+  }
+
+  .pillar-video-wrap video {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .pillar-link {
+    font-weight: 600;
+    font-size: 17px;
+    text-decoration: none;
+  }
+
+  .pillar-link:hover {
+    text-decoration: underline;
+  }
+
+  .bench {
+    padding-bottom: 96px;
+  }
+
+  .bench h2 {
+    margin: 0 0 32px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .bench-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .bench-item {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .bench-item video {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .bench-item figcaption {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--dr-text-3);
+    padding: 0 8%;
+  }
+
+  .dot {
+    color: var(--imaging-on-dark);
+  }
+
+  .papers {
+    padding-bottom: 96px;
+  }
+
+  .papers-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    gap: 16px;
+  }
+
+  .papers-head h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .papers-head a {
+    color: var(--dr-text-2);
+    text-decoration: none;
+  }
+
+  .papers-head a:hover {
+    color: #FFFFFF;
+  }
+
+  .paper-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 280px;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--dr-line);
+    text-decoration: none;
+    align-items: baseline;
+    transition: background 0.15s ease;
+  }
+
+  .paper-row:hover .t {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+
+  .paper-row .y {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--dr-faint);
+  }
+
+  .paper-row .t {
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--dr-text);
+  }
+
+  .paper-row .v {
+    font-size: 15px;
+    color: var(--dr-text-3);
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .hero { min-height: auto; padding-bottom: 40px; }
+    .hero-glow { width: 420px; height: 420px; right: -120px; top: -60px; opacity: 0.65; }
+    .hero-text { padding-top: 32px; }
+    .hero-spacer { height: 24px; }
+    .pillars, .bench-grid { grid-template-columns: 1fr; gap: 44px; }
+    .paper-row { grid-template-columns: 60px 1fr; gap: 8px 16px; }
+    .paper-row .v { grid-column: 2; text-align: left; }
+  }
+</style>

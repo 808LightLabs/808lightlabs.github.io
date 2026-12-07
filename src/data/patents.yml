@@ -1,0 +1,165 @@
+- name: "Gated OCT environmental chamber"
+  pillar: Imaging
+  title: "Gated optical coherence tomography (OCT) environmental chamber"
+  inventors: "A. M. Rollins, M. Jenkins, O. Chugthai"
+  first_filed: 2008
+  offices: [US]
+  filings: 1
+  granted:
+    - { number: US8190244B2, office: US, url: "https://patents.google.com/patent/US8190244B2/en" }
+- name: "Hybrid electro-optical neural control"
+  pillar: Therapy
+  title: "Method and apparatus for selectively controlling neural activities and applications of same"
+  inventors: "E. D. Jansen, A. R. Duke, M. W. Jenkins, H. J. Chiel"
+  first_filed: 2014
+  offices: [US]
+  filings: 1
+  granted: []
+- name: "OCT corneal biomechanics"
+  pillar: Imaging
+  title: "Measurement of biomechanical properties in an oct image"
+  inventors: "W. J. Dupps, M. R. Ford, A. M. Rollins, M. W. Jenkins"
+  first_filed: 2015
+  offices: [US, WO]
+  filings: 2
+  granted:
+    - { number: US9854964B2, office: US, url: "https://patents.google.com/patent/US9854964B2/en" }
+- name: "LIMPID optical clearing"
+  pillar: Imaging
+  title: "Lipid-preserving refractive index matching for prolonged imaging depth for transparent tissue sample and composition"
+  inventors: "M. W. Jenkins, Y. Liu"
+  first_filed: 2019
+  offices: [AU, CA, EP, US, WO]
+  filings: 6
+  granted:
+    - { number: AU2018364670B2, office: AU, url: "https://patents.google.com/patent/AU2018364670B2/en" }
+    - { number: CA3080149C, office: CA, url: "https://patents.google.com/patent/CA3080149C/en" }
+    - { number: EP3707492B1, office: EP, url: "https://patents.google.com/patent/EP3707492B1/en" }
+    - { number: US12181386B2, office: US, url: "https://patents.google.com/patent/US12181386B2/en" }
+- name: "SLIME 3D microvascular imaging"
+  pillar: Imaging
+  title: "Scatter labeled imaging of microvasculature in excised tissue (slime)"
+  inventors: "M. W. Jenkins, Y. Liu"
+  first_filed: 2019
+  offices: [US, WO]
+  filings: 3
+  granted:
+    - { number: US11427801B2, office: US, url: "https://patents.google.com/patent/US11427801B2/en" }
+    - { number: US 11845955, office: US, url: "https://patents.google.com/patent/US11845955/en" }
+- name: "Infrared inhibition of small-diameter axons"
+  pillar: Therapy
+  title: "Targeting small-diameter axons for neuromodulation"
+  inventors: "E. H. Lothet, K. M. Shaw, E. D. Jansen, H. J. Chiel, M. W. Jenkins"
+  first_filed: 2018
+  offices: [EP, US, WO]
+  filings: 3
+  granted: []
+- name: "Long-term peripheral nerve modulation with light"
+  pillar: Therapy
+  title: "System for long-term modulation of peripheral nerve activity with light"
+  inventors: "M. W. Jenkins, S. J. Lewis, H. J. Chiel, E. D. Jansen, J. Zhuo, E. Lothet, G. Kola"
+  first_filed: 2019
+  offices: [EP, US, WO]
+  filings: 3
+  granted: []
+- name: "Brainstem modulation with light"
+  pillar: Therapy
+  title: "Modulating neural activity in brainstem circuitry with light"
+  inventors: "M. W. Jenkins, S. J. Lewis, H. J. Chiel, E. D. Jansen, J. Zhuo, E. Lothet, G. Kola"
+  first_filed: 2019
+  offices: [EP, US, WO]
+  filings: 4
+  granted:
+    - { number: US 11786750, office: US, url: "https://patents.google.com/patent/US11786750/en" }
+- name: "CompassLSM light-sheet microscopy"
+  pillar: Imaging
+  title: "Systems and methods for improved light-sheet microscopy"
+  inventors: "Yehe Liu, Michael Jenkins"
+  first_filed: 2021
+  offices: [US, WO]
+  filings: 3
+  granted:
+    - { number: US12253469B2, office: US, url: "https://patents.google.com/patent/US12253469B2/en" }
+- name: "MUSE / Pocket MUSE microscopy"
+  pillar: Imaging
+  title: "Microscopy with ultraviolet surface excitation (muse) imaging implemented on a mobile device"
+  inventors: "Liu, Y., & Jenkins, M. W."
+  first_filed: 2021
+  offices: [US, WO]
+  filings: 5
+  granted:
+    - { number: US12281985B2, office: US, url: "https://patents.google.com/patent/US12281985B2/en" }
+- name: "Phase-decorrelation OCT"
+  pillar: Imaging
+  title: "Phase-decorrelation optical coherence tomography-based parameter measurement"
+  inventors: "A. M. Rollins, B. Blackburn, M. Jenkins, S. Gu, B. J. Dupps"
+  first_filed: 2018
+  offices: [US]
+  filings: 1
+  granted:
+    - { number: US11069055B2, office: US, url: "https://patents.google.com/patent/US11069055B2/en" }
+- name: "Subcutaneous photobiomodulation"
+  pillar: Therapy
+  title: "Subcutaneous photobiomodulation"
+  inventors: "M. Moffitt, S. Lewis, M. Jenkins"
+  first_filed: 2022
+  offices: [US, WO]
+  filings: 3
+  granted: []
+- name: "Percutaneous photobiomodulation"
+  pillar: Therapy
+  title: "Percutaneous photobiomodulation"
+  inventors: "M. Moffitt, M. Jenkins"
+  first_filed: 2022
+  offices: [US, WO]
+  filings: 2
+  granted: []
+- name: "Compounds to stimulate breathing"
+  pillar: null
+  title: "Compositions and methods for stimulating ventilatory and/or respiratory drive"
+  inventors: "S. J. Lewis, M. W. Jenkins, J. M. Seckler"
+  first_filed: 2023
+  offices: [US]
+  filings: 2
+  granted:
+    - { number: US12011428B2, office: US, url: "https://patents.google.com/patent/US12011428B2/en" }
+- name: "Optical modulation nerve cuff"
+  pillar: Therapy
+  title: "Optical modulation cuff devices, systems, and methods of making and using"
+  inventors: "Michael Jenkins, Junqi Zhuo, Michael A. Moffitt, Joshua Dale Howard, Changfang Zhu"
+  first_filed: 2024
+  offices: [US]
+  filings: 1
+  granted: []
+- name: "Corneal nerve fast optical signals"
+  pillar: Imaging
+  title: "Detecting and measuring fast optical signals (fos) from one or more corneal nerves for monitoring a patient’s health and wellness"
+  inventors: "Matthew T. McPheeters, Brecken J. Blackburn, Michael W. Jenkins, Andrew M. Rollins, William J. Dupps"
+  first_filed: 2025
+  offices: [US]
+  filings: 1
+  granted: []
+- name: "Selective heat-induced neuromodulation"
+  pillar: Therapy
+  title: "Systems and methods for selective heat-induced neuromodulation"
+  inventors: "Michael W. Jenkins, Junqi Zhuo, Hillel J. Chiel, Eric Duco Jansen"
+  first_filed: 2026
+  offices: [US]
+  filings: 1
+  granted: []
+- name: "Direct nerve PBM for chronic pain"
+  pillar: Therapy
+  title: "Treatment of chronic pain via direct photobiomodulation of a nerve"
+  inventors: "Andrew Buzza, Michael Jenkins, Juanita Anders, Michael Moffitt"
+  first_filed: 2026
+  offices: [US]
+  filings: 1
+  granted: []
+- name: "Electro-optical cranial window"
+  pillar: Therapy
+  title: "Photobiomodulation and electrical modulation of a target area of the brain through an electro-optical cranial window"
+  inventors: "Michael Moffitt and Michael Jenkins"
+  first_filed: 2026
+  offices: [US]
+  filings: 1
+  granted: []

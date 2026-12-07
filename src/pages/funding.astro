@@ -1,0 +1,316 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadYaml, type FundingAward } from '../lib/data';
+
+const allFunding = loadYaml<FundingAward[]>('funding.yml');
+const currentAwards = allFunding.filter((f) => f.status !== 'Completed');
+
+const federalSponsors = [
+  { name: 'National Institute of Biomedical Imaging and Bioengineering (NIBIB)', logo: '/assets/logos/nibib.svg', url: 'https://www.nibib.nih.gov/', maxH: 38 },
+  { name: 'National Institute of Neurological Disorders and Stroke (NINDS)', logo: '/assets/logos/ninds.png', url: 'https://www.ninds.nih.gov/', maxH: 48 },
+  { name: 'National Cancer Institute (NCI)', logo: '/assets/logos/nci.svg', url: 'https://www.cancer.gov/', maxH: 44 },
+  { name: 'National Eye Institute (NEI)', logo: '/assets/logos/nei.svg', url: 'https://www.nei.nih.gov/', maxH: 48 },
+  { name: 'National Heart, Lung, and Blood Institute (NHLBI)', logo: '/assets/logos/nhlbi.svg', url: 'https://www.nhlbi.nih.gov/', maxH: 44 },
+  { name: 'NIH SEED — STTR via OpsiClear', logo: '/assets/logos/seed.png', note: 'STTR · OpsiClear', url: 'https://seed.nih.gov/', maxH: 40 },
+];
+
+const regionalSponsors = [
+  { name: 'Wallace H. Coulter Foundation — Case-Coulter Partnership', logo: '/assets/logos/coulter.png', note: 'Case-Coulter Partnership', url: 'https://case.edu/bme/translation-and-innovation/about-case-coulter', maxH: 52 },
+  { name: 'Ohio Third Frontier — Ohio Department of Development', logo: '/assets/logos/ohio-development.png', note: 'Ohio Third Frontier', url: 'https://development.ohio.gov/business/third-frontier-and-technology', maxH: 38 },
+  { name: 'Case Western Reserve University', logo: '/assets/logos/cwru.png', url: 'https://case.edu/', maxH: 32 },
+  { name: 'Council to Advance Human Health', wordmark: 'CAHH', subtitle: 'Council to Advance Human Health', note: 'CWRU School of Medicine', url: 'https://case.edu/medicine/research/council-advance-human-health-cahh' },
+];
+---
+
+<BaseLayout title="Funding — 808 Light Labs" current="/funding/" navAccent="#FB923C">
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="kicker" style="color: var(--therapy-on-dark);">FUNDING</span>
+        <h1>Our work is made possible by</h1>
+        <p class="hero-intro">
+          Federal, foundation, state and university support across our therapy and imaging programs.
+        </p>
+        <div class="jump-row">
+          <a class="jump-pill" href="#sponsors">Sponsors</a>
+          <a class="jump-pill" href="#current">Current support</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap body-wrap">
+      <section class="sec" id="sponsors">
+        <span class="kicker" style="color: var(--ink-5);">SPONSORS</span>
+        <h2>Supporting organizations</h2>
+
+        <div class="sponsor-group">
+          <div class="sponsor-group-label">FEDERAL · NATIONAL INSTITUTES OF HEALTH</div>
+          <div class="logo-wall logo-wall--3">
+            {
+              federalSponsors.map((s) => (
+                <a
+                  class="logo-cell"
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
+                  title={s.name}
+                >
+                  <img
+                    src={s.logo}
+                    alt={s.name}
+                    style={`max-height:${s.maxH}px;`}
+                    loading="lazy"
+                  />
+                  {s.note && <span class="logo-note">{s.note}</span>}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="sponsor-group">
+          <div class="sponsor-group-label">FOUNDATION, STATE &amp; UNIVERSITY</div>
+          <div class="logo-wall logo-wall--4">
+            {
+              regionalSponsors.map((s) => (
+                <a
+                  class="logo-cell"
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
+                  title={s.name}
+                >
+                  {s.logo ? (
+                    <img
+                      src={s.logo}
+                      alt={s.name}
+                      style={`max-height:${s.maxH}px;`}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="logo-wordmark">
+                      <span class="lw-abbr">{s.wordmark}</span>
+                      <span class="lw-sub">{s.subtitle}</span>
+                    </div>
+                  )}
+                  {s.note && <span class="logo-note">{s.note}</span>}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec--last" id="current">
+        <div class="sec-head">
+          <div>
+            <span class="kicker" style="color: var(--therapy);">ACTIVE AWARDS</span>
+            <h2>Current support</h2>
+          </div>
+          <div class="pill-row" role="group" aria-label="Filter awards by pillar">
+            <button class="pill" type="button" data-fund-pillar="all" aria-pressed="true">All</button>
+            <button class="pill" type="button" data-fund-pillar="Therapy" aria-pressed="false">Therapy</button>
+            <button class="pill" type="button" data-fund-pillar="Imaging" aria-pressed="false">Imaging</button>
+          </div>
+        </div>
+
+        <div class="ruled-list">
+          {
+            currentAwards.map((a) => (
+              <article class="ruled-row award-row" data-award data-pillar={a.pillar}>
+                <div class="award-rail">
+                  <span class:list={['chip', a.pillar === 'Therapy' ? 'chip--therapy' : 'chip--imaging']}>
+                    {a.sponsor}{a.mechanism && !a.mechanism.startsWith('[') ? ` · ${a.mechanism}` : ''}
+                  </span>
+                  {a.status === 'No-cost extension' && (
+                    <span class="chip chip--nce">Renewal under review</span>
+                  )}
+                  <div class="award-meta">
+                    {a.number && !a.number.startsWith('[') && <span>{a.number}</span>}
+                    {a.start && a.end && <span>{a.start} – {a.end}</span>}
+                  </div>
+                </div>
+
+                <div class="award-body">
+                  <h3>{a.public_title}</h3>
+                  {a.official_title && !a.official_title.startsWith('[') && (
+                    <p class="official">{a.official_title}</p>
+                  )}
+                  <div class="award-links">
+                    <a class="prog-link" href={a.pillar === 'Therapy' ? '/therapy/' : '/imaging/'}>
+                      {a.pillar} program →
+                    </a>
+                    {a.reporter_url && (
+                      <a
+                        class="ext-link"
+                        href={a.reporter_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        NIH RePORTER ↗
+                      </a>
+                    )}
+                    {a.news_url && (
+                      <a
+                        class="ext-link"
+                        href={a.news_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {a.news_label || 'CWRU announcement'} ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll('[data-fund-pillar]');
+  const rows = document.querySelectorAll<HTMLElement>('[data-award]');
+  btns.forEach((b) => {
+    b.addEventListener('click', () => {
+      const p = (b as HTMLElement).dataset.fundPillar || 'all';
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      rows.forEach((r) => {
+        r.hidden = p !== 'all' && r.dataset.pillar !== p;
+      });
+    });
+  });
+</script>
+
+<style>
+  .body-wrap { padding-top: 24px; padding-bottom: 84px; }
+  .sec { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .sec--last { border-bottom: 0; padding-bottom: 0; }
+  .sec h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; margin: 10px 0 24px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+  .sec-head h2 { margin-bottom: 0; }
+
+  .sponsor-group + .sponsor-group { margin-top: 28px; }
+  .sponsor-group-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-5);
+    margin-bottom: 10px;
+  }
+  .logo-wall {
+    display: grid;
+    background: var(--line);
+    gap: 1px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .logo-wall--3 { grid-template-columns: repeat(3, 1fr); }
+  .logo-wall--4 { grid-template-columns: repeat(4, 1fr); }
+  .logo-cell {
+    background: #FFFFFF;
+    min-height: 104px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .logo-cell:hover {
+    background: #FAF8F5;
+  }
+  .logo-cell img {
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.15s ease;
+  }
+  .logo-cell:hover img {
+    transform: scale(1.03);
+  }
+  .logo-note {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-5);
+    text-align: center;
+  }
+  .logo-wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .lw-abbr {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: #003072;
+  }
+  .lw-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  @media (max-width: 900px) {
+    .logo-wall--3, .logo-wall--4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 540px) {
+    .logo-wall--3, .logo-wall--4 { grid-template-columns: 1fr; }
+  }
+
+  .award-row {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px 0;
+    align-items: start;
+  }
+  .award-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .award-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-5);
+    margin-top: 4px;
+  }
+  .award-body h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.015em; }
+  .official { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-5); font-style: italic; }
+  .award-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .prog-link { font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; }
+  .prog-link:hover { color: var(--therapy); text-decoration: underline; }
+  .ext-link { font-family: var(--mono); font-size: 12.5px; color: var(--imaging); text-decoration: none; }
+  .ext-link:hover { text-decoration: underline; }
+
+  @media (max-width: 820px) {
+    .award-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .award-meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  }
+</style>

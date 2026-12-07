@@ -1,0 +1,96 @@
+---
+import type { ToolsData } from '../lib/data';
+
+interface Props {
+  rows: ToolsData['pipeline'];
+  stages?: string[];
+}
+
+const {
+  rows,
+  stages = ['DISCOVERY', 'PRECLINICAL', 'PROTOTYPE', 'CLINICAL TRIAL'],
+} = Astro.props;
+---
+
+<div class="pipeline card">
+  <div class="pipeline-stages">
+    {stages.map((s) => <span>{s}</span>)}
+  </div>
+  <div class="ruled-list">
+    {
+      rows.map((row) => (
+        <div class="ruled-row pipe-row">
+          <div>
+            <strong>{row.program}</strong>
+            <div class="pipe-sub">{row.sub}</div>
+          </div>
+          <div class="pipe-track-wrap">
+            <div
+              class="pipe-track"
+              role="progressbar"
+              aria-valuenow={row.pct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${row.program}: ${row.stage}`}
+            >
+              <div class="pipe-fill" style={`width:${row.pct}%;`}></div>
+            </div>
+            <span class="pipe-stage">{row.stage}</span>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .pipeline-stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-5);
+    padding-bottom: 12px;
+  }
+  .pipe-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .pipe-sub {
+    font-size: 13.5px;
+    color: var(--ink-5);
+  }
+  .pipe-track-wrap {
+    display: grid;
+    grid-template-columns: 1fr 160px;
+    gap: 14px;
+    align-items: center;
+  }
+  .pipe-track {
+    height: 10px;
+    border-radius: 999px;
+    background: #F2EFF6;
+    overflow: hidden;
+  }
+  .pipe-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--therapy);
+  }
+  .pipe-stage {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: var(--therapy);
+    text-align: right;
+  }
+  @media (max-width: 780px) {
+    .pipeline-stages { display: none; }
+    .pipe-row, .pipe-track-wrap { grid-template-columns: 1fr; gap: 8px; }
+    .pipe-stage { text-align: left; }
+  }
+</style>

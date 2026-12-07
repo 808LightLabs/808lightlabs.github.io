@@ -1,0 +1,327 @@
+devices:
+  - kind: Model
+    name: Light propagation modeling
+    desc: Predicts the dose that reaches a nerve or the spinal cord
+  - kind: Device
+    name: Implantable tSNIP
+    desc: COSMIIC-powered implant for knee pain
+  - kind: Device
+    name: Optical nerve cuff
+    desc: Delivers light around a nerve (patent application filed)
+  - kind: Device
+    name: Transcutaneous applicator
+    desc: Light through the skin for hand pain
+  - kind: Device
+    name: Epidural PBM implant
+    desc: Light to the injured spinal cord
+  - kind: Device
+    name: CAR-T light system
+    desc: Prototype with Lumitex, Inc.
+  - kind: Method
+    name: Nerve recordings
+    desc: Measuring fiber-selective block
+  - kind: Method
+    name: Behavioral pain models
+    desc: Measuring relief and its duration
+
+shared_tools:
+  - kind: Protocol
+    name: LIMPID
+    desc: Optical clearing for whole tissues
+  - kind: Protocol
+    name: 3D FISH
+    desc: Cornea, eyelid and embryo heart
+  - kind: Code
+    name: stMCP
+    desc: AI-assisted spatial transcriptomics
+  - kind: Code
+    name: bit2bit
+    desc: Photon-counting denoising
+  - kind: Code
+    name: Gaussifier
+    desc: Images to Gaussians in real time
+  - kind: Code
+    name: Digital labeling
+    desc: Stains predicted from morphology
+  - kind: Data
+    name: Spatial atlases
+    desc: Dry eye and embryo heart datasets
+  - kind: Hardware
+    name: Capture rig designs
+    desc: Multi-camera systems for 4D
+
+stories:
+  - title: Decoding eye pain & dry eye
+    body: >-
+      How corneal and eyelid nerves drive eye pain and blink reflexes, how dry eye disease damages those circuits, and
+      how a pharmacologic intervention partially rescues dry eye phenotypes.
+    tags: [Spatial transcriptomics, 3D whole-mount, Calcium & optogenetics, AI]
+    papers:
+      - cite: Widjaja-Adhi et al., IOVS 2026
+        title: Pharmacologic alteration of meibum lipid composition alleviates dry eye phenotype in Awat2-/- mice
+        doi: 10.1167/iovs.67.6.34
+      - cite: Lu et al., The Ocular Surface 2026
+        title: Multiplexed 3D virtual histology enables in situ mapping of meibomian gland innervation
+        doi: 10.1016/j.jtos.2026.09.001
+      - cite: Jeong et al., J. Neurosci. Methods 2026
+        title: Automated detection of blink reflexes evoked by optogenetic stimulation of TRPV1-lineage corneal afferents
+        doi: 10.1016/j.jneumeth.2026.110952
+      - cite: Lapierre-Landry et al., TVST 2024
+        title: Quantifying the corneal nerve whorl pattern
+        doi: 10.1167/tvst.13.12.11
+      - cite: Matynia et al., IOVS 2026
+        title: "Corneal innervation research at a crossroads: a tool-driven roadmap for the future"
+        doi: 10.1167/iovs.67.6.25
+  - title: Watching the heart form
+    body: >-
+      How blood flow, electrical activity and prenatal alcohol exposure shape the developing heart—down to gene
+      expression—and how protective compounds such as folic acid, glutathione and betaine can prevent congenital defects.
+    tags: [3D whole-mount, Spatial transcriptomics, AI]
+    papers:
+      - cite: Ford et al., AJP Heart Circ Physiol 2021
+        title: Folic acid prevents functional and structural heart defects induced by prenatal ethanol exposure
+        doi: 10.1152/ajpheart.00817.2020
+      - cite: Jawaid et al., ACER 2021
+        title: Glutathione protects the developing heart from defects and global DNA hypomethylation induced by prenatal alcohol exposure
+        doi: 10.1111/acer.14511
+      - cite: Ling et al., AJP Heart Circ Physiol 2021
+        title: Prenatal ethanol exposure impairs the conduction delay at the atrioventricular junction in the looping heart
+        doi: 10.1152/ajpheart.00107.2021
+      - cite: Karunamuni et al., ACER 2017
+        title: Supplementation with the methyl donor betaine prevents congenital defects induced by prenatal alcohol exposure
+        doi: 10.1111/acer.13495
+      - cite: Karunamuni et al., AJP Heart Circ Physiol 2014
+        title: "Ethanol exposure alters early cardiac function in the looping heart: a mechanism for congenital heart defects?"
+        doi: 10.1152/ajpheart.00600.2013
+  - title: Mapping peripheral nerve micro-anatomy
+    body: >-
+      Charting the 3D fascicular branching and fiber organization of human vagus and peripheral nerves with
+      slide-free MUSE microscopy, micro-CT and AI segmentation to inform targeted neuromodulation.
+    tags: [3D whole-mount, Slide-free MUSE, AI]
+    papers:
+      - cite: Zhang et al., J. Neural Eng. 2026
+        title: Automated 3D segmentation of human vagus nerve fascicles and epineurium from micro-CT using anatomy-aware neural networks
+        doi: 10.1088/1741-2552/ae33f6
+      - cite: Kolluru et al., JBO 2024
+        title: "NerveTracker: a Python-based software toolkit for visualizing and tracking nerve fibers in serial block-face MUSE images"
+        doi: 10.1117/1.JBO.29.7.076501
+      - cite: Buyukcelik et al., Front. Neurosci. 2023
+        title: Deep-learning segmentation of fascicles from microCT of the human vagus nerve
+        doi: 10.3389/fnins.2023.1169187
+      - cite: Upadhye et al., J. Neural Eng. 2022
+        title: Fascicles split or merge every ~560 microns within the human cervical vagus nerve
+        doi: 10.1088/1741-2552/ac9643
+      - cite: Kolluru et al., Scientific Reports 2022
+        title: Imaging peripheral nerve micro-anatomy with MUSE, 2D and 3D approaches
+        doi: 10.1038/s41598-022-14166-1
+
+imaging_milestones:
+  - kind: Slide-free microscopy · 2021–2024
+    name: MUSE & 3D MUSE
+    desc: >-
+      Microscopy with ultraviolet surface excitation (MUSE) for slide-free histology—from an affordable smartphone
+      system (Pocket MUSE, Communications Biology 2021; US12281985B2) to automated serial block-face 3D MUSE for
+      reconstructing peripheral nerve micro-anatomy (Scientific Reports 2022; JBO 2024).
+    credits:
+      - label: Liu et al., Comm. Biol. 2021
+        url: https://doi.org/10.1038/s42003-021-01860-5
+      - label: Kolluru et al., Sci. Rep. 2022
+        url: https://doi.org/10.1038/s41598-022-14166-1
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    slides:
+      - src: /assets/media/imaging/pocket-muse-fig1.png
+        label: Pocket MUSE device
+        alt: >-
+          Design, simulation, and characterization of Pocket MUSE showing an exploded CAD schematic of the
+          smartphone microscope attachment, handheld operation, optical simulation, and resolution target tests.
+      - src: /assets/media/imaging/pocket-muse-fig3.png
+        label: Pocket MUSE histology
+        alt: >-
+          Slide-free fluorescence histology images acquired with Pocket MUSE of thick mouse kidney, skeletal muscle,
+          small intestine, and salmon tissue compared with conventional H&E histology.
+      - src: /assets/media/imaging/kolluru-2022-fig2-2dmuse.png
+        label: 2D MUSE nerves
+        alt: >-
+          2D-MUSE fluorescence images of stained rat sciatic nerve (adapted layout of Fig. 2a–f from Kolluru et al.
+          2022) showing individual golden myelinated axons and blue nuclei in cross-section (a–c) and longitudinal
+          nerve fibers with a Node of Ranvier (d–f).
+      - src: /assets/media/imaging/kolluru-2022-fig4-3dmuse.png
+        label: 3D MUSE nerve
+        alt: >-
+          Block-face 3D-MUSE imaging of a human cadaver tibial nerve showing fascicle cross-sections (a), magnified
+          fascicles and a 5-micrometer myelinated fiber (b, c), a 3D volume cutaway rendering (d), and segmented 3D
+          microvasculature within a nerve fascicle (e).
+  - kind: Microvascular imaging · 2019
+    name: SLIME
+    desc: >-
+      Scatter-labeled imaging of microvasculature in excised tissue for fast 3D vessel mapping (Scientific Reports;
+      granted US patents US11427801B2 and US 11845955).
+    credit: Liu et al., Scientific Reports 2019
+    credit_url: https://doi.org/10.1038/s41598-018-37313-z
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    video:
+      src: /assets/media/imaging/slime-3d.mp4
+      poster: /assets/media/imaging/slime-3d-poster.jpg
+      alt: >-
+        Rotating 3D rendering of dense cardiac microvasculature imaged with SLIME (scatter-labeled imaging of
+        microvasculature in excised tissue), with a 1 mm scale bar.
+  - kind: Developmental cardiology · 2005–2023
+    name: Embryonic heart OCT & optical mapping
+    desc: >-
+      High-speed 4D optical coherence tomography to image beating embryonic hearts, 24-hour cardiac growth, blood flow
+      and congenital heart defects, paired with voltage optical mapping to track electrical conduction waves across the
+      developing heart.
+    credit: Jenkins et al., IEEE JSTQE 2012
+    credit_url: https://doi.org/10.1109/JSTQE.2011.2166060
+    videos:
+      - src: /assets/media/imaging/embryonic-heart-4d-oct.mp4
+        poster: /assets/media/imaging/embryonic-heart-4d-oct-poster.jpg
+        label: 4D beating OCT
+        light_bg: true
+        alt: >-
+          4D optical coherence tomography movie of a beating embryonic heart showing cross-sectional and longitudinal
+          OCT slices synchronized with 3D surface reconstructions and slice planes through the cardiac cycle.
+      - src: /assets/media/imaging/embryonic-heart-oct.mp4
+        poster: /assets/media/imaging/embryonic-heart-oct-poster.jpg
+        label: 24-hr growth
+        light_bg: true
+        alt: >-
+          4D optical coherence tomography time-lapse acquired at end-relaxation of the cardiac cycle showing the
+          embryonic heart tube (myocardium in cyan, lumen in red) growing and looping over a 24-hour period.
+      - src: /assets/media/imaging/embryonic-heart-optical-mapping.mp4
+        poster: /assets/media/imaging/embryonic-heart-optical-mapping-poster.jpg
+        label: Optical mapping
+        alt: >-
+          Optical mapping movie of an embryonic heart tube showing yellow electrical activation wavefronts propagating
+          along the developing cardiac conduction system.
+
+therapy_milestones:
+  - kind: Cardiac control · 2010–2018
+    name: Optical pacing
+    desc: >-
+      First demonstration of pacing the embryonic heart with pulsed infrared light (Nature Photonics, 2010), later
+      extended to adult rabbit hearts (Biomedical Optics Express, 2013) and high-throughput human cardiomyocyte
+      screening (PLoS One, 2017).
+    credit: Jenkins et al., Nature Photonics 2010 & BOE 2013
+    credit_url: https://pubmed.ncbi.nlm.nih.gov/21423854/
+    videos:
+      - src: /assets/media/therapy/optical-pacing-embryo.mp4
+        poster: /assets/media/therapy/optical-pacing-embryo-poster.jpg
+        label: Embryonic heart (2010)
+        alt: >-
+          Optical pacing of an embryonic quail heart with pulsed infrared light delivered by an optical fiber, shown
+          above synchronized heartbeat and laser-pulse traces.
+      - src: /assets/media/therapy/optical-pacing-adult.mp4
+        poster: /assets/media/therapy/optical-pacing-adult-poster.jpg
+        label: Adult heart (2013)
+        alt: >-
+          Optical pacing of an adult rabbit heart with pulsed infrared light, shown above synchronized ECG and
+          laser-pulse traces.
+  - kind: Infrared neuromodulation · 2013–2017
+    name: Infrared inhibition of small fibers
+    desc: >-
+      Demonstrated reversible infrared suppression of nerve activity (Scientific Reports, 2013) and selective
+      inhibition of small-diameter axons while sparing larger fibers (Scientific Reports, 2017).
+    credit: Lothet et al., Scientific Reports 2017
+    credit_url: https://doi.org/10.1038/s41598-017-03374-9
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    slides:
+      - src: /assets/media/therapy/lothet-2017-fig2.png
+        label: Fig. 2 · Single axons
+        alt: >-
+          Selective optical block of an individual small-diameter axon (B43) in Aplysia californica while a
+          large-diameter axon (B3) continues conducting action potentials when the infrared laser is on.
+      - src: /assets/media/therapy/lothet-2017-fig4.png
+        label: Fig. 4 · Vagus nerve
+        alt: >-
+          Selective block of slower-conducting compound action potential components in the mammalian (Suncus murinus)
+          vagus nerve during infrared light application, shown as traces and a 3D velocity contour plot.
+  - kind: Biophysical mechanism · 2019–2023
+    name: Mechanism of infrared inhibition
+    desc: >-
+      Showed that voltage-gated potassium channels are critical for thermal infrared inhibition of action
+      potentials—blocking them with TEA eliminates IR block (Neurophotonics & Journal of Neural Engineering, 2019)—and
+      that selective small-fiber inhibition can be reproduced by resistive heating (Neuromodulation, 2023).
+    credits:
+      - label: Ganguly et al., Neurophotonics 2019
+        url: https://doi.org/10.1117/1.NPh.6.4.040501
+      - label: Zhuo et al., Neuromodulation 2023
+        url: https://doi.org/10.1016/j.neurom.2022.12.004
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    slides:
+      - src: /assets/media/therapy/ganguly-2019-fig3.png
+        label: Fig. 3 · Ganguly 2019
+        alt: >-
+          Nerve action potential traces prior to, during (red), and after infrared laser irradiation in control saline,
+          TEA (potassium channel blocker), and TTX (sodium channel blocker), showing that blocking potassium channels
+          with TEA eliminates infrared thermal inhibition.
+      - src: /assets/media/therapy/zhuo-2023-fig4.png
+        label: Fig. 4 · Zhuo 2023
+        alt: >-
+          Normalized inhibition strength and inhibition probability versus temperature elevation (3 to 13 degrees C) for
+          fast- and slow-conducting nerve subpopulations under infrared neural inhibition (INI) and resistive heating
+          (RH), showing selective small-fiber inhibition is reproduced by resistive heating.
+
+therapy_applications:
+  - title: Pain
+    body: Chronic knee pain, arthritic hand pain and post-operative pain, treated without opioids.
+    program: tSNIP
+    stage: TRIAL STARTING
+  - title: Spinal cord injury
+    body: Protecting neural tissue in the hours and days after injury.
+    program: Photobiomodulation
+    stage: PRECLINICAL
+  - title: Cancer immunotherapy
+    body: CAR-T cells that stay effective longer, to help prevent relapse.
+    program: Photobiomodulation
+    stage: PRECLINICAL · PROTOTYPE
+  - title: Parkinson's disease
+    body: >-
+      Light delivered deep in the brain to protect vulnerable neurons. While at Boston Scientific, Dr. Moffitt modified
+      an existing Boston Scientific implantable pulse generator (IPG) for the first human studies of this approach.
+    program: Photobiomodulation
+    stage: EARLY HUMAN STUDIES
+
+pipeline:
+  - program: tSNIP for arthritic hand pain
+    sub: Transcutaneous · Coulter Foundation
+    stage: Trial starting
+    pct: 88
+  - program: Implantable tSNIP for knee pain
+    sub: COSMIIC-powered implant · NIH R01
+    stage: Prototype
+    pct: 62
+  - program: Light-enhanced CAR-T cells
+    sub: With Lumitex · NCI, Coulter, Ohio Third Frontier
+    stage: Preclinical · Prototype
+    pct: 55
+  - program: Epidural PBM for spinal cord injury
+    sub: Implantable device · CWRU
+    stage: Preclinical
+    pct: 38
+
+companies:
+  - badge: STARTUP · IMAGING
+    name: OpsiClear
+    desc: >-
+      Commercializing the lab's Gaussian splatting technology, including 4D Gaussian splatting for capturing living,
+      moving subjects in 3D. Supported by an NIH STTR phase II award.
+    url: https://opsiclear.com
+    url_label: opsiclear.com
+  - badge: DEVICE PARTNER · THERAPY
+    name: COSMIIC
+    desc: >-
+      An open, modular implantable platform that powers our implantable tSNIP system for chronic knee pain (NIH R01).
+    url: https://cosmiic.org
+    url_label: cosmiic.org
+  - badge: INDUSTRY PARTNER · THERAPY
+    name: Lumitex, Inc.
+    desc: >-
+      An Ohio company building the prototype light system for enhancing CAR-T cell manufacturing, funded by Ohio Third
+      Frontier and the Coulter Foundation.
+    url: https://www.lumitex.com
+    url_label: lumitex.com

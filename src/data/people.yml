@@ -1,0 +1,104 @@
+directors:
+  - name: Dr. Michael W. Jenkins
+    pillar: B
+    tag: THERAPY & IMAGING
+    role: Professor of Biomedical Engineering and Pediatrics · Principal Investigator
+    bio: >-
+      Holds the Donald and Ruth Weber Goodman Professorship in Innovative Cardiovascular Research, directs the School
+      of Medicine Light Microscopy Imaging Core, and is an investigator at the Cleveland FES Center. He has worked in
+      biophotonics across imaging and therapy for many years, leading to many exciting discoveries. Co-founder of
+      OpsiClear.
+    orcid: "https://orcid.org/0000-0002-8908-5383"
+    scholar: "https://scholar.google.com/citations?user=wqdSyFYAAAAJ"
+    linkedin: "https://www.linkedin.com/in/michael-jenkins-3a9a1726/"
+    email: mwj5@case.edu
+    photo: michael-jenkins.jpg
+  - name: Dr. Michael A. Moffitt
+    pillar: T
+    tag: LIGHT AS THERAPY
+    role: Associate Professor of Biomedical Engineering · Principal Investigator
+    bio: >-
+      An investigator at the Cleveland FES Center, he spent more than 18 years at Boston Scientific as an expert in
+      spinal cord and deep brain stimulation, including an implantable photobiomodulation device for Parkinson's
+      disease, before returning to academia at CWRU to help translate photobiomodulation and tSNIP.
+    orcid: "https://orcid.org/0000-0001-8844-2062"
+    scholar: "https://scholar.google.com/citations?user=fV-KgcAAAAAJ"
+    linkedin: "https://www.linkedin.com/in/michael-moffitt-8095138/"
+    email: mam29@case.edu
+    photo: michael-moffitt.jpg
+
+groups:
+  - title: Research faculty & staff
+    people:
+      - { name: Dr. Maryse Lapierre-Landry, role: Research Assistant Professor, pillar: I, focus: Image processing and machine learning for biomedical optical imaging, since: 2018, orcid: "https://orcid.org/0000-0002-9583-6876", scholar: "https://scholar.google.com/citations?user=iOGX9b8AAAAJ", linkedin: "https://www.linkedin.com/in/mlapierrelandry/", email: mxl1010@case.edu, photo: maryse-lapierre-landry.jfif }
+      - { name: Woineshet J. Zenebe, role: Research Associate, pillar: T, focus: Animal experiments and protocol development for tSNIP and photobiomodulation, since: null, linkedin: "https://www.linkedin.com/in/woineshet-zenebe-90429913/", email: wjz10@case.edu, photo: woineshet-zenebe.jpg }
+  - title: Postdoctoral researchers
+    people:
+      - { name: Dr. Matthew T. McPheeters, role: Postdoc, pillar: I, focus: "In vivo calcium imaging of corneal nerves, optogenetics, and ocular surface pain and dry eye studies", since: 2015, orcid: "https://orcid.org/0000-0001-9617-3157", scholar: "https://scholar.google.com/citations?user=IpUVYZ4AAAAJ", linkedin: "https://www.linkedin.com/in/matthew-mcpheeters-8199a330/", email: mtm44@case.edu, photo: matthew-mcpheeters.jfif }
+      - { name: Dr. Yehe Liu, role: Postdoc, pillar: I, focus: "4D Gaussian splatting and 3D optical histology; co-founder and CEO of OpsiClear", since: 2015, orcid: "https://orcid.org/0000-0002-0221-5676", scholar: "https://scholar.google.com/citations?user=b8TOCd8AAAAJ", linkedin: "https://www.linkedin.com/in/yeheliu/", email: yehe@case.edu, photo: yehe-liu.jfif }
+  - title: Graduate students
+    people:
+      - { name: Aaron C. Skubal, role: PhD student · NSF GRFP, pillar: T, focus: "tSNIP electrophysiology and parameter optimization in pain models; photobiomodulation to enhance CAR-T cell therapy", since: 2022, orcid: "https://orcid.org/0000-0001-7074-5591", scholar: "https://scholar.google.com/citations?user=cxFexVoAAAAJ", linkedin: "https://www.linkedin.com/in/aaron-skubal-28b509264/", email: axs2589@case.edu, photo: aaron-skubal.jfif }
+      - { name: Benjamin J. Romanauski, role: PhD student · NSF GRFP, pillar: T, focus: Epidural photobiomodulation for spinal cord injury, since: 2023, orcid: "https://orcid.org/0009-0002-1822-3088", scholar: "https://scholar.google.com/citations?user=pvav__0AAAAJ", linkedin: "https://www.linkedin.com/in/ben-romanauski/", email: bxr274@case.edu, photo: ben-romanauski.jpg }
+      - { name: Constantinos Tsiptsis, role: PhD candidate, pillar: T, focus: Computational models of light–tissue interaction to optimize PBM dosing, since: 2025, linkedin: "https://www.linkedin.com/in/costa-tsiptsis-2892a5127/", email: costa@case.edu, photo: costa-tsiptsis.jpg }
+      - { name: Junwoo Suh, role: PhD student, pillar: I, focus: Multiplexed 3D FISH and multimodal imaging of the embryonic heart, since: 2018, orcid: "https://orcid.org/0000-0002-9137-7270", scholar: "https://scholar.google.com/citations?user=JddfUBsAAAAJ", linkedin: "https://www.linkedin.com/in/junwoo-suh-95750575/", email: jxs1663@case.edu, photo: null }
+      - { name: Jordan J. Smith, role: PhD student, pillar: I, focus: "Spatial transcriptomics analysis and AI agents (stMCP); spatial omics of dry eye", since: 2021, orcid: "https://orcid.org/0009-0004-9434-1590", scholar: "https://scholar.google.com/citations?user=q9C8YwcAAAAJ", linkedin: "https://www.linkedin.com/in/jordan-smith-a532a9193/", email: jjs268@case.edu, photo: jordan-smith.jpeg }
+      - { name: Eric Y. Lu, role: PhD student, pillar: I, focus: "3D virtual histology of the meibomian glands; spatial transcriptomic prediction", since: 2021, scholar: "https://scholar.google.com/citations?user=Vr1BR4UAAAAJ", linkedin: "https://www.linkedin.com/in/ericylu/", email: eyl43@case.edu, photo: eric-lu.jfif }
+      - { name: Xi (Alexis) Wang, role: PhD student, pillar: I, focus: Predicting spatial gene expression from images, since: 2024, linkedin: "https://www.linkedin.com/in/xi-wang-47b54a324/", email: xxw962@case.edu, photo: xi-wang.jfif }
+      - { name: Sofiya Vyshnya, role: MD-PhD student, pillar: I, focus: Radiopathomics, since: 2025, orcid: "https://orcid.org/0000-0001-8713-9803", scholar: "https://scholar.google.com/citations?user=WhVhVWwAAAAJ", linkedin: "https://www.linkedin.com/in/sofiya-vyshnya/", email: sxv274@case.edu, photo: sofiya-vyshnya.png }
+
+alumni:
+  - { name: Dr. Andrew Buzza, role: "PhD, tSNIP", pillar: T, years: "–2024", now: "Postdoctoral Associate, Yale School of Medicine" }
+  - { name: Dr. Junqi Zhuo, role: "PhD, infrared neural inhibition", pillar: T, years: "–2023", now: "Clinical Research Scientist, Beijing Galaxy Fangyuan Technology" }
+  - { name: Dr. Sahar Elahi, role: "Postdoc, high-speed OCT", pillar: I, years: "2015–2019", now: "Patent Agent, Choate, Hall & Stewart LLP" }
+  - { name: Dr. Yves T. Wang, role: "Postdoc, infrared neuromodulation", pillar: B, years: "[years]", now: "Staff Scientist, University of Rochester" }
+  - { name: Dr. Chaitanya Kolluru, role: "PhD, 3D MUSE imaging of nerves", pillar: I, years: "[years]", now: "Software Engineer, Elucid" }
+  - { name: Dr. James M. Seckler, role: "Research Asst. Professor, 3D MUSE", pillar: I, years: "[years]", now: "Research Assistant Professor, CWRU BME" }
+  - { name: Dr. Stephanie M. Ford, role: "Clinician scientist, optical pacing", pillar: B, years: "[years]", now: "Neonatologist, UH Rainbow Babies & Children's" }
+  - { name: Dr. Lars Thrane, role: "Research Associate, OCT", pillar: I, years: "[years]", now: "Researcher, Department of Clinical Medicine, Aarhus University" }
+  - { name: "Emilie H. Lothet, MD", role: "Research Assistant, infrared inhibition", pillar: T, years: "[years]", now: "Physician (Emergency Medicine), OHSU" }
+
+collaborators:
+  - area: tSNIP
+    pillar: T
+    people:
+      - { name: "Dr. Juanita J. Anders", affiliation: "Uniformed Services University (USUHS)", url: "https://medschool.usuhs.edu/apg/research/anders-lab" }
+      - { name: "Dr. James E. Voos", affiliation: "University Hospitals · Orthopedic Surgery", url: "https://www.uhhospitals.org/doctors/voos-james-1366600561" }
+      - { name: "Dr. Salim M. Hayek", affiliation: "University Hospitals · Pain Medicine", url: "https://www.uhhospitals.org/doctors/hayek-salim-1770501272" }
+      - { name: "Dr. Marina Magrey", affiliation: "University Hospitals · Rheumatology", url: "https://www.uhhospitals.org/doctors/magrey-marina-1477582054" }
+      - { name: "Dr. Brian A. Pryor", affiliation: "B&W Tek Medical", url: "https://www.bwtekmed.com/" }
+      - { name: "Dr. Nathan S. Makowski", affiliation: "MetroHealth & Cleveland VA Medical Center", url: "https://fescenter.org/makowski-nathan-phd/" }
+  - area: Photobiomodulation
+    pillar: T
+    people:
+      - { name: "Dr. Congrong (Ron) Yu", affiliation: "Case Western Reserve University · Neurosciences", url: "https://case.edu/medicine/neurosciences/people-research/faculty-name/congrong-ron-yu" }
+      - { name: "Dr. Michael L. Kelly", affiliation: "MetroHealth Medical Center · Neurosurgery", url: "https://www.metrohealth.org/en/providers/michael-kelly-130641" }
+      - { name: "Dr. David N. Wald", affiliation: "Case Western Reserve University · Pathology", url: "https://case.edu/cancer/members/member-directory/david-wald" }
+      - { name: "Lumitex, Inc.", affiliation: "Industry Partner · Medical Light Delivery", url: "https://www.lumitex.com/" }
+      - { name: "Dr. Nathan S. Makowski", affiliation: "MetroHealth & Cleveland VA Medical Center", url: "https://fescenter.org/makowski-nathan-phd/" }
+  - area: Decoding eye pain & dry eye
+    pillar: I
+    people:
+      - { name: "Dr. William J. (BJ) Dupps, Jr.", affiliation: "Cole Eye Institute, Cleveland Clinic", url: "https://www.lerner.ccf.org/ophthalmic-research/dupps/" }
+      - { name: "Dr. Rony R. Sayegh", affiliation: "Cole Eye Institute, Cleveland Clinic", url: "https://my.clevelandclinic.org/staff/26260-rony-sayegh" }
+      - { name: "Dr. Carl Y. Saab", affiliation: "Cleveland Clinic Lerner Research Institute", url: "https://www.lerner.ccf.org/biomedical-engineering/saab/" }
+      - { name: "Dr. Marcin Golczak", affiliation: "Case Western Reserve University", url: "https://case.edu/medicine/pharmacology/people/marcin-golczak" }
+      - { name: "Dr. Patricia (Patty) R. Taylor", affiliation: "Case Western Reserve University", url: "https://case.edu/medicine/ophthalmology/about/department-faculty/patricia-r-taylor" }
+      - { name: "Dr. Rui Cao", affiliation: "Case Western Reserve University · Biomedical Engineering", url: "https://case.edu/bme/people/rui-cao" }
+  - area: Embryonic heart development
+    pillar: I
+    people:
+      - { name: "Dr. Andrew M. Rollins", affiliation: "Case Western Reserve University", url: "https://case.edu/bme/people/andrew-rollins" }
+      - { name: "Dr. Michiko Watanabe", affiliation: "Professor Emerita, Case Western Reserve University", url: "https://orcid.org/0000-0002-6295-6759" }
+      - { name: "Dr. Stephanie M. Ford", affiliation: "University Hospitals · Neonatology & Pediatric Cardiology", url: "https://www.uhhospitals.org/doctors/ford-stephanie-1710113691" }
+      - { name: "Dr. Rusty Lansford", affiliation: "Yale University", url: "https://orcid.org/0000-0002-2159-3699" }
+  - area: Peripheral nerve imaging
+    pillar: I
+    people:
+      - { name: "Dr. Andrew J. Shoffstall", affiliation: "Case Western Reserve University", url: "https://case.edu/bme/people/primary-faculty/andrew-shoffstall" }
+      - { name: "Dr. David L. Wilson", affiliation: "Case Western Reserve University", url: "https://case.edu/bme/people/david-l-wilson" }
+      - { name: "Dr. Nicole (Nikki) A. Pelot", affiliation: "Duke University", url: "https://scholars.duke.edu/person/nikki.pelot" }
+  - area: Gaussian splatting & 4D imaging
+    pillar: I
+    people:
+      - { name: "OpsiClear", affiliation: "Industry Partner · 4D Gaussian Splatting & Optical Imaging", url: "https://opsiclear.com" }

@@ -1,0 +1,603 @@
+therapy:
+  - id: tsnip
+    num: "01"
+    pillar: Therapy
+    kicker: DRUG-FREE PAIN RELIEF
+    name: tSNIP
+    short: tSNIP
+    accent: "#C2410C"
+    tint: "#FFF7ED"
+    chip: "#FFEDD5"
+    chip_fg: "#9A3412"
+    line: A few minutes of near-infrared light can quiet pain for about a week, without drugs.
+    body: >-
+      Transient selective neural inhibition via photobiomodulation (tSNIP) targets the small-diameter nerve fibers that
+      carry pain, leaving touch and movement intact. We are taking it from mechanism to devices: through the skin,
+      through a thin probe, and fully implanted.
+    list_head: PROJECTS
+    items:
+      - kind: Active
+        name: How light blocks pain fibers
+        desc: mechanism, dose and duration (NIH NINDS)
+      - kind: Active
+        name: Implantable tSNIP for knee pain
+        desc: COSMIIC-powered implant (NIH NIBIB)
+      - kind: Toward trial
+        name: Arthritic hand pain
+        desc: through the skin, preparing for a first human trial (Coulter)
+      - kind: Active
+        name: Post-operative pain
+        desc: a thin probe to reduce opioid use (Coulter)
+      - kind: Ongoing
+        name: Modeling light in tissue
+        desc: how much light reaches the nerve, to plan doses for each device
+    media:
+      - type: image
+        src: /assets/media/therapy/pain-pathway.png
+        alt: >-
+          Diagram of a sensory nerve running from the skin through the dorsal root ganglion (DRG) into the spinal cord.
+          Large green A-beta fibers carry touch from the skin; thin orange A-delta and C fibers carry pain from
+          nociceptors and are marked with a red X where they are blocked. Inside the spinal cord, the pain signal
+          crosses to the lateral spinothalamic tract and rises toward higher neural centers.
+        caption: >-
+          tSNIP blocks the thin C and Aδ fibers that carry pain, while the larger Aβ fibers that carry touch, and
+          motor axons in mixed nerves, keep working. Fiber properties based on Varga and Mravec, 2015.
+      - type: image
+        src: /assets/media/therapy/lsm-2024-fig2a.png
+        alt: >-
+          Line graph: after a single 14.4 J laser dose on day 0, withdrawal latency in injured rats rises by up to
+          about 40% for the 60 mW group and about 24% for the 20 mW group, returning to baseline by about day 9,
+          while sham-treated rats stay near zero.
+        caption: >-
+          A single light dose reduced pain-related heat sensitivity in rats for several days, while sham treatment had
+          no effect. Figure 2A (cropped).
+        credit: Buzza et al., Lasers in Surgery and Medicine 2024
+        credit_url: https://doi.org/10.1002/lsm.23762
+        license: CC BY-NC 4.0
+        license_url: https://creativecommons.org/licenses/by-nc/4.0/
+      - type: image
+        src: /assets/media/therapy/tsnip-light-model.png
+        max_height: 295
+        alt: >-
+          Cross-sectional optical irradiance models comparing a rat sural nerve at 60 mW (left, small circle) and a
+          human saphenous nerve at 460 mW (right, much larger circle) with a 1 mm scale bar and a color scale from
+          1.5 to 3.5 W/cm^2, illustrating how light-transport modeling translates doses from small-animal nerves to
+          human nerves.
+        caption: >-
+          Model-based translation of light delivery: simulating how irradiance distributes across nerve cross-sections
+          lets us scale an effective preclinical dose (60 mW in rat sural nerve) to larger human nerves (460 mW in
+          human saphenous nerve).
+      - type: image
+        src: /assets/media/therapy/tsnip-delivery-card.jpg
+        alt: >-
+          Three panels. Left, Fully Implantable (for example, chronic knee pain): a leg diagram with a power module at
+          the hip and a control module in the thigh, wired to a tSNIP nerve cuff on the saphenous nerve. Middle,
+          Percutaneous (for example, acute post-surgical pain): a fiber-optic cable inserted through a cannula shines
+          light on the saphenous nerve. Right, Transcutaneous (for example, arthritic hand pain): a wearable device
+          strapped to the forearm with a light applicator over the wrist.
+        caption: >-
+          Three ways to deliver tSNIP: a fully implanted device, for long-term pain such as chronic knee pain; a thin
+          fiber-optic cable placed beside the nerve through a cannula, for short-term pain such as after surgery; or a
+          wearable applicator that shines light through the skin, for conditions such as arthritic hand pain.
+    papers:
+      - title: Transient selective neural inhibition via PBM
+        venue: Photobiomodulation, Photomedicine, and Laser Surgery
+        year: 2024
+        doi: 10.1089/photob.2024.0065
+        note: Defines the name "tSNIP"
+      - title: >-
+          Selective neural inhibition via photobiomodulation alleviates behavioral hypersensitivity associated with
+          small sensory fiber activation
+        venue: Lasers in Surgery and Medicine
+        year: 2024
+        doi: 10.1002/lsm.23762
+      - title: >-
+          Direct photobiomodulation therapy on the sciatic nerve significantly attenuates acute nociceptive
+          sensitivity without affecting motor output
+        venue: Neuromodulation
+        year: 2024
+        doi: 10.1016/j.neurom.2024.04.011
+
+  - id: photobiomodulation
+    num: "02"
+    pillar: Therapy
+    kicker: REPAIR & RESILIENCE
+    name: Photobiomodulation
+    short: Photobiomodulation
+    accent: "#BE123C"
+    tint: "#FFF1F2"
+    chip: "#FFE4E6"
+    chip_fg: "#9F1239"
+    line: Light that changes how cells work, delivered deep in the body where it is needed.
+    body: >-
+      Red and near-infrared light can support cell metabolism and survival. We model how light travels through tissue
+      and design devices that deliver effective doses to an injured spinal cord, to the brain, and to CAR-T cells
+      during manufacturing.
+    list_head: PROJECTS
+    items:
+      - kind: Active
+        name: Protecting the spinal cord
+        desc: an implantable epidural device (CWRU)
+      - kind: Active
+        name: Light-enhanced CAR-T cells
+        desc: longer-lasting cancer immunotherapy (NCI, Coulter, Ohio Third Frontier, CAHH)
+      - kind: Ongoing
+        name: Modeling light in tissue
+        desc: how much light reaches the spinal cord, brain or cells, to plan doses for each device
+      - kind: Proposed
+        name: Parkinson's disease
+        desc: an implant that delivers light to protect neurons
+    media:
+      - type: image
+        src: /assets/media/therapy/romanauski-fig4.png
+        max_height: 320
+        alt: >-
+          Medical illustration of a possible implantable epidural photobiomodulation system: a cross-section shows
+          two diffuse light emitters (A) sitting just above the spinal cord where bone was removed during laminectomy
+          (B), and a back view shows specialized crosslinks (D) and leads running down to a controller and power
+          source (C) implanted lower on the back.
+        caption: >-
+          Potential future design for an implantable EpiPBM system to treat traumatic spinal cord injury. (A) Diffuse
+          light emitters, (B) bone removed during laminectomy, (C) PBMT controller/power source, and (D) specialized
+          crosslinks. Figure 4; illustration by the Cleveland FES Center.
+        credit: Romanauski et al., Neurotrauma Reports 2026
+        credit_url: https://doi.org/10.1177/2689288X261456373
+        license: CC BY-NC 4.0
+        license_url: https://creativecommons.org/licenses/by-nc/4.0/
+      - type: image
+        src: /assets/media/therapy/romanauski-fig2a.png
+        max_height: 320
+        alt: >-
+          Multi-study line plot titled PBMT Improves BBB Scores showing the change in locomotor recovery (Delta BBB
+          score, PBMT minus injury control) over 0 to 63 days post spinal cord injury across 25 published preclinical
+          studies, with nearly all curves rising positively by 2 to 15 points.
+        caption: >-
+          Across preclinical spinal cord injury studies reviewed by the lab, photobiomodulation therapy consistently
+          improved locomotor recovery (Δ BBB score, PBMT group minus injury control) over days to weeks post injury.
+          Figure 2A (cropped).
+        credit: Romanauski et al., Neurotrauma Reports 2026
+        credit_url: https://doi.org/10.1177/2689288X261456373
+        license: CC BY-NC 4.0
+        license_url: https://creativecommons.org/licenses/by-nc/4.0/
+      - type: image
+        src: /assets/media/therapy/car-t.png
+        max_height: 320
+        alt: >-
+          Six-step diagram of making photobiomodulation-conditioned CAR-T cells. 1, T cells are isolated from a blood
+          draw. 2, a CAR gene is inserted into the T cells. 3, the CAR-T cells in a dish are exposed to red light
+          (PBM conditioning). 4, the PBM CAR-T cells are expanded in culture. 5, the mature cells are reinfused into
+          the patient through an IV. 6, a CAR-T cell attacks a cancer cell, which breaks apart.
+        caption: >-
+          Making light-conditioned CAR-T cells: T cells are collected from the patient, given a CAR gene, treated with
+          light, grown in culture and returned to the patient to destroy cancer cells. Light makes the cells more
+          metabolically fit, so they persist longer and fight cancer better.
+      - type: image
+        src: /assets/media/therapy/chabardes-2025-fig1a.png
+        max_height: 320
+        alt: >-
+          Line graph showing mean percent change in MDS-UPDRS Part III motor scores (off medication) from baseline to
+          24 months in de novo Parkinson's disease patients: control patients (blue) worsen by over 100%, while
+          intracranial photobiomodulation patients (red) stay near baseline through 24 months.
+        caption: >-
+          Preliminary 24-month motor outcomes (MDS-UPDRS Part III, off medication; higher values indicate worsening
+          symptoms) from an early human trial of intracranial photobiomodulation in Parkinson's disease. While at Boston
+          Scientific, Dr. Moffitt modified an existing Boston Scientific implantable pulse generator (IPG) for use in
+          these studies. Figure 1A (preprint).
+        credit: Chabardès et al., medRxiv 2025
+        credit_url: https://doi.org/10.1101/2025.01.23.25320819
+        license: Permission confirmation pending
+    papers:
+      - title: "Photobiomodulation therapy for traumatic spinal cord injury: current evidence and future directions"
+        venue: Neurotrauma Reports
+        year: 2026
+        doi: 10.1177/2689288X261456373
+
+imaging:
+  - id: gaussian-splatting
+    num: "01"
+    pillar: Imaging
+    kicker: 2D, 3D & 4D RECONSTRUCTION
+    name: Gaussian splatting
+    short: Gaussian splatting
+    accent: "#6D28D9"
+    tint: "#F5F3FF"
+    chip: "#EDE9FE"
+    chip_fg: "#5B21B6"
+    line: Representing 2D images, 3D scenes and moving subjects as Gaussians, fast to render and explorable from any angle.
+    body: >-
+      We develop real-time 2D image-to-Gaussian conversion with Gaussifier, 4D Gaussian splatting for moving subjects,
+      and the multi-camera rigs to capture them. Alongside medical education and digital pathology, we are expanding
+      these representations for microscopy. This technology is being commercialized through our lab's startup,
+      OpsiClear.
+    list_head: WHAT WE'VE BUILT
+    items:
+      - kind: Software
+        name: 4D Gaussian splatting
+        desc: reconstructions of dynamic scenes
+      - kind: Software
+        name: Gaussifier
+        desc: real-time conversion of 2D images into Gaussians
+      - kind: Software
+        name: Noise-guided splatting
+        desc: fixes false transparency in 3D reconstructions
+      - kind: Hardware
+        name: Multi-camera rigs
+        desc: portable systems synchronized to the millisecond
+    media:
+      - type: video
+        src: /assets/media/imaging/4dgs-twins.mp4
+        poster: /assets/media/imaging/4dgs-twins-poster.jpg
+        alt: >-
+          A 4D Gaussian splat of two young children stepping across a pile of logs outdoors, with the virtual camera
+          moving around them as they move.
+        caption: >-
+          A 4D Gaussian splat: two children climbing over logs, captured in motion and replayed from a moving virtual
+          camera in OpsiClear's 4DGS viewer. A demonstration by OpsiClear, which commercializes this work.
+        credit: OpsiClear
+        credit_url: https://opsiclear.com
+      - type: video
+        src: /assets/media/imaging/4dgs-medical-sim.mp4
+        poster: /assets/media/imaging/4dgs-medical-sim-poster.jpg
+        alt: >-
+          A life-size 4D Gaussian splat of a clinical resuscitation training simulation placed inside a room in mixed
+          reality, showing clinicians performing chest compressions and airway ventilation around a patient bed as the
+          viewer walks around the scene.
+        caption: >-
+          Medical education in mixed reality: a life-size 4D Gaussian splat of a clinical resuscitation scenario placed
+          directly in a room so trainees can walk around the team from any angle. Demonstration by OpsiClear.
+        credit: OpsiClear
+        credit_url: https://opsiclear.com
+      - type: video
+        src: /assets/media/imaging/4dgs-xr-room.mp4
+        poster: /assets/media/imaging/4dgs-xr-room-poster.jpg
+        alt: >-
+          Mixed-reality passthrough view of a 4D Gaussian splat of a child balancing on logs pulled out of a web
+          browser into a physical lab room and positioned with hand gestures.
+        caption: >-
+          Interactive 4D Gaussian splatting in mixed reality: pulling a captured scene from a browser into a real room
+          and placing it with hand gestures. Demonstration by OpsiClear.
+        credit: OpsiClear
+        credit_url: https://opsiclear.com
+    papers:
+      - title: "Gaussifier: Fast 2D Gaussian Decomposition"
+        venue: arXiv
+        year: 2026
+        doi: 10.48550/arXiv.2611.00032
+      - title: Fix false transparency by noise guided splatting
+        venue: NeurIPS
+        year: 2026
+        doi: ""
+
+  - id: spatial-transcriptomics
+    num: "02"
+    pillar: Imaging
+    kicker: GENES IN PLACE
+    name: Spatial transcriptomics
+    short: Spatial transcriptomics
+    accent: "#0F766E"
+    tint: "#F0FDFA"
+    chip: "#CCFBF1"
+    chip_fg: "#115E59"
+    line: Measuring which genes are active, cell by cell, without losing where each cell sits.
+    body: >-
+      We map gene activity in the eye, the embryonic heart and the nervous system, predict gene expression from
+      ordinary H&E images, and build AI tools that make the analysis easier.
+    list_head: WHAT WE'VE BUILT
+    items:
+      - kind: Software
+        name: stMCP
+        desc: lets AI assistants analyze spatial transcriptomics data
+      - kind: Model
+        name: Gene expression from H&E
+        desc: predicting molecular maps from standard histology
+      - kind: Data
+        name: Dry eye and embryo heart atlases
+        desc: spatial datasets from our studies
+    media:
+      - type: image
+        src: /assets/media/imaging/stmcp-fig1.png
+        alt: >-
+          Architecture diagram of stMCP showing an MCP Client LLM (such as Claude Desktop) sending a user request to
+          the Spatial Transcriptomics Orchestrator inside the MCP Server, which routes requests to modular spatial
+          tools (Data Loading, Preprocessing, Subset, Visualization, Annotate, Spatial Statistics, and Differential
+          Expression) and returns results to the Plot Viewer Web App.
+        caption: >-
+          Overview of the stMCP framework: natural-language requests pass from an AI assistant to a local
+          orchestrator and modular spatial transcriptomics tools, returning visualizations and logged data objects.
+          Figure 1.
+        credit: Smith et al., BMC Bioinformatics 2026
+        credit_url: https://doi.org/10.1186/s12859-026-06693-9
+        license: CC BY-NC-ND 4.0
+        license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+      - type: image
+        src: /assets/media/imaging/stmcp-fig4.png
+        alt: >-
+          The stMCP plot viewer showing a UMAP, a spatial plot of the cornea colored by Leiden cluster, a dot plot of
+          marker genes and a spatial interaction matrix.
+        caption: >-
+          The stMCP plot viewer: every plot the AI assistant generates appears here for review. Figure 4.
+        credit: Smith et al., BMC Bioinformatics 2026
+        credit_url: https://doi.org/10.1186/s12859-026-06693-9
+        license: CC BY-NC-ND 4.0
+        license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+    papers:
+      - title: "stMCP: spatial transcriptomics with a Model Context Protocol server"
+        venue: BMC Bioinformatics
+        year: 2026
+        doi: 10.1186/s12859-026-06693-9
+
+  - id: whole-mount-imaging
+    num: "03"
+    pillar: Imaging
+    kicker: INTACT TISSUE IN 3D
+    name: 3D whole-mount imaging
+    short: 3D whole-mount
+    accent: "#1D4ED8"
+    tint: "#EFF6FF"
+    chip: "#DBEAFE"
+    chip_fg: "#1E40AF"
+    line: Making whole organs transparent so we can image every cell in 3D, without slicing.
+    body: >-
+      Our LIMPID clearing method and 3D FISH protocols let us map nerves, vessels and gene expression throughout
+      corneas, eyelids and embryonic hearts, plus the microscopes to image them.
+    list_head: WHAT WE'VE BUILT
+    items:
+      - kind: Protocol
+        name: LIMPID
+        desc: fast optical clearing for whole tissues
+      - kind: Protocol
+        name: 3D FISH
+        desc: for cornea, eyelid and embryo heart
+      - kind: Hardware
+        name: CompassLSM
+        desc: a light-sheet microscope made simple
+    media:
+      - type: video
+        src: /assets/media/imaging/compasslsm-e6-quail.mp4
+        poster: /assets/media/imaging/compasslsm-e6-quail-poster.jpg
+        alt: >-
+          Maximum intensity projection rendering of an intact E6 quail embryo cleared with LIMPID, stained for neurons
+          with Tuj1 antibody, and imaged in 3D using our CompassLSM light-sheet microscope.
+        caption: >-
+          Maximum intensity projection of an intact E6 quail embryo cleared with LIMPID, stained for neurons (Tuj1),
+          and imaged in 3D with CompassLSM. Supplementary Video S9.
+        credit: Liu et al., Biomedical Optics Express 2021
+        credit_url: https://doi.org/10.1364/BOE.440292
+        license: Optica Open Access
+        license_url: https://doi.org/10.1364/OA_License_v1#VOR-OA
+      - type: video
+        src: /assets/media/imaging/limpid-s1.mp4
+        poster: /assets/media/imaging/limpid-s1-poster.jpg
+        alt: >-
+          Movie flying down through a thick, cleared mouse brain section, showing cell nuclei stained with DAPI and
+          tyrosine hydroxylase mRNA labeled by FISH at each depth.
+        caption: >-
+          Flying down through a thick mouse brain section cleared with LIMPID: cell nuclei and tyrosine hydroxylase
+          mRNA (FISH), imaged in 3D without slicing. Movie S1.
+        credit: Suh et al., Journal of Biophotonics 2024
+        credit_url: https://doi.org/10.1002/jbio.202400258
+        license: CC BY-NC 4.0
+        license_url: https://creativecommons.org/licenses/by-nc/4.0/
+      - type: video
+        src: /assets/media/imaging/limpid-s4.mp4
+        poster: /assets/media/imaging/limpid-s4-poster.jpg
+        alt: >-
+          Rotating 3D light-sheet view of a whole day-3 quail embryo, with NOTCH1 in magenta, MYH15 in the heart in
+          cyan and TBX18 in yellow.
+        caption: >-
+          A whole day-3 quail embryo cleared with LIMPID and imaged by light-sheet microscopy, with three genes
+          labeled by FISH: NOTCH1 (magenta), MYH15 in the heart (cyan) and TBX18 (yellow). Movie S4.
+        credit: Suh et al., Journal of Biophotonics 2024
+        credit_url: https://doi.org/10.1002/jbio.202400258
+        license: CC BY-NC 4.0
+        license_url: https://creativecommons.org/licenses/by-nc/4.0/
+      - type: video
+        src: /assets/media/imaging/mg-3dvh.mp4
+        alt: >-
+          Side-by-side fly-through of 3D virtual histology of mouse eyelids, colored to look like H&E, comparing a
+          control and an Awat2 knockout mouse, then zooming in on the meibomian gland central ducts and acini.
+        caption: >-
+          3D virtual histology of the meibomian glands, colored to look like standard H&E: a fly-through comparing a
+          control eyelid (left) with an Awat2 knockout dry-eye model (right), zooming in on the ducts and acini.
+          Supplementary video S1.
+        credit: Lu et al., The Ocular Surface 2026
+        credit_url: https://doi.org/10.1016/j.jtos.2026.09.001
+        license: License confirmation pending
+    papers:
+      - title: Multiplexed 3D virtual histology enables in situ mapping of meibomian gland innervation
+        venue: The Ocular Surface
+        year: 2026
+        doi: 10.1016/j.jtos.2026.09.001
+      - title: A simple and fast optical clearing method for whole-mount FISH imaging
+        venue: Journal of Biophotonics
+        year: 2024
+        doi: 10.1002/jbio.202400258
+      - title: "CompassLSM: axially swept light-sheet microscope made simple"
+        venue: Biomedical Optics Express
+        year: 2021
+        doi: 10.1364/BOE.440292
+
+  - id: calcium-imaging
+    num: "04"
+    pillar: Imaging
+    kicker: DECODING PAIN CIRCUITRY
+    name: Calcium imaging & optogenetics
+    short: Calcium & optogenetics
+    accent: "#15803D"
+    tint: "#F0FDF4"
+    chip: "#DCFCE7"
+    chip_fg: "#166534"
+    line: Watching—and triggering—pain fibers in the living eye, from single nerve endings to behavior.
+    body: >-
+      To decode peripheral pain circuitry in health and disease, we combine 3D spinning-disk calcium imaging across the
+      whole cornea with millisecond-precision optogenetic stimulation and automated blink-reflex detection—linking
+      specific nociceptor subtypes, live nerve firing, and pain behavior.
+    list_head: WHAT WE'VE BUILT
+    items:
+      - kind: Hardware
+        name: 3D spinning-disk calcium imaging
+        desc: large-field functional imaging across the living cornea
+      - kind: Animal lines
+        name: Calcium & optogenetic reporter mice
+        desc: targeting corneal nerve subtypes such as TRPV1 nociceptors
+      - kind: Method
+        name: Optogenetic stimulation & blink detection
+        desc: millisecond-precision light activation paired with automated ML blink scoring
+      - kind: Method
+        name: Nerve perturbation assays
+        desc: mechanical, cold, chemical and optical stimuli in dry eye and pain models
+    media:
+      - type: video
+        src: /assets/media/imaging/calcium-6x.mp4
+        poster: /assets/media/imaging/calcium-6x-poster.jpg
+        alt: >-
+          Grayscale calcium imaging movie of a branching network of corneal nerve fibers, with nerve endings
+          flickering brighter as they become active.
+        caption: >-
+          Corneal nerves in a living mouse lighting up as they fire, recorded with calcium imaging. Played 6 times
+          faster than the original recording.
+      - type: image
+        src: /assets/media/imaging/mcpheeters-2020-fig4.png
+        max_height: 380
+        alt: >-
+          Four-panel figure showing murine corneal nerve networks imaged with GCaMP6f calcium imaging during 30-second
+          (A) and 60-second (B) pulses of concentrated potassium solution (scale bars 100 micrometers), with highlighted
+          magenta, orange, and green nerve regions of interest and their corresponding fluorescence spike traces over
+          time (C, D) aligned beneath red stimulus pulse indicators.
+        caption: >-
+          Calcium fluorescence traces from individual corneal nerve branches (magenta, orange, green) firing repeatable
+          bursts of action potentials in response to 30-second (A, C) and 60-second (B, D) potassium pulses. Figure 4.
+        credit: McPheeters et al., Investigative Ophthalmology & Visual Science 2020
+        credit_url: https://doi.org/10.1167/iovs.61.13.10
+        license: CC BY-NC-ND 4.0
+        license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+      - type: image
+        src: /assets/media/imaging/jeong-2026-fig1.png
+        max_height: 380
+        alt: >-
+          Four-panel schematic of the optogenetic corneal blink-reflex paradigm and automated analysis pipeline: (A)
+          paired blue-light (490 nm optogenetic) and red-light (638 nm control) sessions in TRPV1-ChR2-EYFP mice, (B)
+          within-session trial structure with calibrated light intensities and air-puff catch trials, (C) univariate
+          threshold blink classification from six pose features, and (D) multivariate AutoML classifier selection.
+        caption: >-
+          Experimental design and automated machine-learning pipeline for detecting blink reflexes evoked by
+          millisecond-precision optogenetic stimulation of TRPV1-lineage corneal afferents. Figure 1.
+        credit: Jeong et al., Journal of Neuroscience Methods 2026
+        credit_url: https://doi.org/10.1016/j.jneumeth.2026.110952
+        license: CC BY 4.0
+        license_url: https://creativecommons.org/licenses/by/4.0/
+      - type: image
+        src: /assets/media/imaging/jeong-2026-fig2.png
+        max_height: 380
+        alt: >-
+          Bar graphs comparing blink rate (%) across low and high irradiance blue (490 nm) and red (638 nm) light and
+          mechanical air puff. (A) In TRPV1-ChR2-EYFP mice, high-irradiance blue light evokes blinks in ~86% of trials
+          (comparable to air puff at ~99%), whereas low blue light and red light evoke ~2.5%. (B) Wild-type control
+          mice show minimal blink response to blue light while still blinking to air puffs.
+        caption: >-
+          Wavelength- and intensity-dependent blink responses: high-irradiance blue light (490 nm) selectively triggers
+          blink reflexes in TRPV1-ChR2-EYFP mice (A) at rates comparable to air puffs, while red control light (638 nm)
+          and wild-type controls (B) show minimal blinking. Figure 2.
+        credit: Jeong et al., Journal of Neuroscience Methods 2026
+        credit_url: https://doi.org/10.1016/j.jneumeth.2026.110952
+        license: CC BY 4.0
+        license_url: https://creativecommons.org/licenses/by/4.0/
+    papers:
+      - title: >-
+          Automated detection of blink reflexes evoked by optogenetic stimulation of TRPV1-lineage corneal afferents
+          in transgenic mice
+        venue: Journal of Neuroscience Methods
+        year: 2026
+        doi: 10.1016/j.jneumeth.2026.110952
+      - title: Non-contact confocal calcium imaging of in vivo murine corneal nerves
+        venue: Biomedical Optics Express
+        year: 2025
+        doi: 10.1364/BOE.543333
+      - title: Genetically encoded calcium indicators for in situ functional studies of corneal nerves
+        venue: Investigative Ophthalmology & Visual Science
+        year: 2020
+        doi: 10.1167/iovs.61.13.10
+
+  - id: image-processing-ai
+    num: "05"
+    pillar: Imaging
+    kicker: THE ENGINE
+    name: Image processing & AI
+    short: Image processing & AI
+    accent: "#475569"
+    tint: "#F1F5F9"
+    chip: "#E2E8F0"
+    chip_fg: "#334155"
+    line: Algorithms that clean, align, label, segment and analyze our images, so the biology can be measured.
+    body: >-
+      These tools power every technology above—from photon-counting denoising, digital labeling, registration and AI
+      segmentation to our work in Gaussian splatting (01) and a rapidly expanding program in spatial transcriptomics
+      analysis (02).
+    list_head: WHAT WE'VE BUILT
+    items:
+      - kind: Software
+        name: bit2bit
+        desc: denoising from single-photon data
+      - kind: Software
+        name: Digital labeling
+        desc: predicting a stain from tissue structure
+      - kind: Software
+        name: Registration & segmentation
+        desc: aligning 3D FISH rounds, calcium movies and H&E, with AI segmentation across the lab
+      - kind: See 01 ↑
+        name: Gaussian splatting
+        desc: 2D, 3D and 4D Gaussian representations and rendering
+        href: "#gaussian-splatting"
+      - kind: See 02 ↑
+        name: Spatial transcriptomics analysis
+        desc: stMCP and a growing suite of AI methods for spatial gene expression
+        href: "#spatial-transcriptomics"
+    media:
+      - type: video
+        src: /assets/media/imaging/bit2bit-microscope.mp4
+        poster: /assets/media/imaging/bit2bit-microscope-poster.jpg
+        alt: >-
+          Side-by-side comparison video of a moving microscope histology slide. Left: raw 1-bit single-photon data
+          appearing as sparse white speckles on black. Right: sharp biological tissue structure reconstructed in real
+          time by bit2bit.
+        caption: >-
+          bit2bit denoising on a moving microscope slide: raw 1-bit single-photon data (left) and the sharp tissue
+          video reconstructed by our self-supervised method (right).
+        credit: Liu et al., NeurIPS 2024 (bit2bit project)
+        credit_url: https://github.com/lyehe/bit2bit
+      - type: video
+        src: /assets/media/imaging/bit2bit-bubbles.mp4
+        poster: /assets/media/imaging/bit2bit-bubbles-poster.jpg
+        alt: >-
+          Side-by-side comparison video of sonication bubbles. Left: raw 1-bit single-photon speckles. Right: smooth
+          reconstructed grayscale video showing dark ruler markings along the left edge and moving bubbles.
+        caption: >-
+          bit2bit denoising on high-speed sonication bubbles: raw 1-bit single-photon data (left) and the clean video
+          reconstructed from it (right).
+        credit: Liu et al., NeurIPS 2024 (bit2bit project)
+        credit_url: https://github.com/lyehe/bit2bit
+      - type: video
+        src: /assets/media/imaging/digital-labeling.mp4
+        poster: /assets/media/imaging/digital-labeling-poster.jpg
+        light_bg: true
+        alt: >-
+          Three synchronized animations of adult mouse heart tissue showing blood vessels in red, autofluorescence in
+          green, and DAPI nuclei in blue. Left: ground truth labeled with isolectin and manual correction. Middle:
+          deep-learning prediction without the isolectin channel. Right: rotating 3D prediction on unlabeled tissue.
+        caption: >-
+          Digital labeling in adult mouse heart tissue: a deep-learning network predicts blood vessels (red) from
+          autofluorescence (green) and DAPI (blue) alone, shown beside isolectin ground truth (left), network
+          prediction (middle), and a 3D prediction on separate unlabeled tissue (right).
+        credit: Lapierre-Landry et al., Biomedical Optics Express 2023
+        credit_url: https://doi.org/10.1364/BOE.480230
+        license: Optica Open Access
+        license_url: https://doi.org/10.1364/OA_License_v1#VOR-OA
+    papers:
+      - title: "bit2bit: 1-bit quanta video reconstruction via self-supervised photon prediction"
+        venue: NeurIPS
+        year: 2024
+        doi: ""
+      - title: "Digital labeling for 3D histology: segmenting blood vessels without a vascular contrast agent using deep learning"
+        venue: Biomedical Optics Express
+        year: 2023
+        doi: 10.1364/BOE.480230

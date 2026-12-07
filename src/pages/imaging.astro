@@ -1,0 +1,642 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TechBand from '../components/TechBand.astro';
+import PersonAvatar from '../components/PersonAvatar.astro';
+import { loadYaml, type ProgramsData, type ToolsData, type PeopleData } from '../lib/data';
+
+const programs = loadYaml<ProgramsData>('programs.yml').imaging;
+const tools = loadYaml<ToolsData>('tools.yml');
+const people = loadYaml<PeopleData>('people.yml');
+
+const imagingTeam = [
+  ...people.directors.filter((d) => d.pillar === 'I' || d.pillar === 'B'),
+  ...people.groups.flatMap((g) => g.people).filter((p) => p.pillar === 'I' || p.pillar === 'B'),
+];
+---
+
+<BaseLayout title="Imaging with Light — 808 Light Labs" current="/imaging/" navAccent="#A78BFA">
+  <main>
+    <section class="page-hero page-hero--split" style="--hero-accent: var(--imaging-on-dark);">
+      <div class="wrap">
+        <div class="page-hero-grid">
+          <div>
+            <span class="kicker" style="color: var(--imaging-on-dark);">IMAGING WITH LIGHT</span>
+            <h1>Seeing tissues, genes and living motion with light.</h1>
+            <p class="hero-intro">
+              We build optical and AI tools to study biology as it really is, from spatial gene maps to intact organs,
+              active nerves and interactive reconstructions. Five technologies, each built in the lab, with several often
+              paired in a single study.
+            </p>
+            <div class="byline">
+              <img src="/assets/people/michael-jenkins.jpg" alt="Dr. Michael Jenkins" />
+              <span>Directed by <a href="/people/"><strong>Dr. Michael Jenkins</strong></a></span>
+            </div>
+          </div>
+
+          <figure class="hero-fig">
+            <div class="hero-video-box">
+              <video
+                src="/assets/media/imaging/bit2bit-bubbles.mp4"
+                poster="/assets/media/imaging/bit2bit-bubbles-poster.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                aria-label="Side-by-side comparison video of bit2bit single-photon denoising: raw 1-bit photon speckles on the left and smooth reconstructed sonication bubbles on the right"
+              />
+            </div>
+            <figcaption>
+              <strong>bit2bit</strong> single-photon video reconstruction: raw 1-bit photon counts (left) and the clean
+              high-speed video reconstructed by our self-supervised method (right). From{' '}
+              <a href="https://github.com/lyehe/bit2bit" target="_blank" rel="noopener noreferrer">
+                Liu et al., <em>NeurIPS</em> 2024
+              </a>
+              .
+            </figcaption>
+          </figure>
+        </div>
+
+        <nav class="jump-row" aria-label="Jump to section">
+          {programs.map((p) => <a class="jump-pill" href={`#${p.id}`}>{p.short}</a>)}
+          <a class="jump-pill" href="#where-they-meet">Where they meet</a>
+          <a class="jump-pill" href="#milestones">Earlier milestones</a>
+        </nav>
+      </div>
+    </section>
+
+    {programs.map((program, idx) => <TechBand program={program} reverse={idx % 2 === 1} />)}
+
+    <section class="band" id="where-they-meet">
+      <div class="wrap">
+        <span class="kicker" style="color: var(--imaging);">CROSS-CUTTING QUESTIONS</span>
+        <h2>Where the technologies meet</h2>
+        <p class="band-sub">Our biggest questions use several technologies at once.</p>
+        <div class="stories-grid">
+          {
+            tools.stories.map((story) => (
+              <article class="card story-card">
+                <h3>{story.title}</h3>
+                <p>{story.body}</p>
+                <div class="story-tags">
+                  {story.tags.map((t) => <span class="chip chip--imaging">{t}</span>)}
+                </div>
+                {story.papers && story.papers.length > 0 && (
+                  <ul class="story-papers">
+                    {story.papers.map((p) => (
+                      <li>
+                        <a
+                          href={`https://doi.org/${p.doi}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span class="sp-cite">{p.cite} ↗</span>
+                          <span class="sp-title">{p.title}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="milestones">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <span class="kicker" style="color: var(--ink-5);">PAST PLATFORMS</span>
+            <h2>Earlier imaging milestones</h2>
+          </div>
+          <a href="/patents-companies/" class="band-link">Patents &amp; publications →</a>
+        </div>
+        <p class="band-sub">
+          Completed imaging systems invented in the lab that shaped our current work and resulted in granted patents.
+        </p>
+        <div class="stories-grid">
+          {
+            tools.imaging_milestones.map((m) => (
+              <article class="card milestone-card">
+                <span class="chip">{m.kind}</span>
+                <h3>{m.name}</h3>
+                <p>{m.desc}</p>
+                {m.slides && m.slides.length > 0 && (
+                  <div class="auto-gallery" data-auto-gallery>
+                    <div class="auto-stage">
+                      {m.slides.map((s, idx) => (
+                        <img
+                          src={s.src}
+                          alt={s.alt}
+                          class:list={['auto-slide', { active: idx === 0 }]}
+                          data-auto-slide
+                          loading="lazy"
+                        />
+                      ))}
+                    </div>
+                    <div class="auto-bar">
+                      <div class="auto-pills" role="group" aria-label={`Select ${m.name} figure`}>
+                        {m.slides.map((s, idx) => (
+                          <button
+                            type="button"
+                            class="auto-pill"
+                            data-auto-btn
+                            aria-pressed={idx === 0 ? 'true' : 'false'}
+                          >
+                            {s.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    {(m.credit || (m.credits && m.credits.length > 0) || m.license) && (
+                      <p class="milestone-credit">
+                        From{' '}
+                        {m.credits && m.credits.length > 0 ? (
+                          m.credits.map((c, idx) => (
+                            <>
+                              {idx > 0 && ' · '}
+                              {c.url ? (
+                                <a href={c.url} target="_blank" rel="noopener noreferrer">
+                                  {c.label}
+                                </a>
+                              ) : (
+                                c.label
+                              )}
+                            </>
+                          ))
+                        ) : m.credit_url ? (
+                          <a href={m.credit_url} target="_blank" rel="noopener noreferrer">
+                            {m.credit}
+                          </a>
+                        ) : (
+                          m.credit
+                        )}
+                        {m.license && (
+                          <>
+                            ,{' '}
+                            {m.license_url ? (
+                              <a href={m.license_url} target="_blank" rel="noopener noreferrer">
+                                {m.license}
+                              </a>
+                            ) : (
+                              m.license
+                            )}
+                          </>
+                        )}
+                        .
+                      </p>
+                    )}
+                  </div>
+                )}
+                {m.videos && m.videos.length > 0 && (
+                  <div class="milestone-video-wrap" data-milestone-videos>
+                    <div
+                      class:list={['milestone-video-box', { 'milestone-video-box--light': m.videos[0].light_bg }]}
+                      data-mv-stage
+                    >
+                      {m.videos.map((v, idx) => (
+                        <video
+                          src={v.src}
+                          poster={v.poster}
+                          autoplay={idx === 0}
+                          muted
+                          playsinline
+                          controls
+                          hidden={idx !== 0}
+                          data-mv-item
+                          data-light-bg={v.light_bg ? 'true' : 'false'}
+                          aria-label={v.alt}
+                        />
+                      ))}
+                    </div>
+                    <div class="auto-bar">
+                      <div class="auto-pills" role="group" aria-label={`Select ${m.name} video`}>
+                        {m.videos.map((v, idx) => (
+                          <button
+                            type="button"
+                            class="auto-pill"
+                            data-mv-btn
+                            aria-pressed={idx === 0 ? 'true' : 'false'}
+                          >
+                            ▶ {v.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    {(m.credit || (m.credits && m.credits.length > 0) || m.license) && (
+                      <p class="milestone-credit">
+                        From{' '}
+                        {m.credits && m.credits.length > 0 ? (
+                          m.credits.map((c, idx) => (
+                            <>
+                              {idx > 0 && ' · '}
+                              {c.url ? (
+                                <a href={c.url} target="_blank" rel="noopener noreferrer">
+                                  {c.label}
+                                </a>
+                              ) : (
+                                c.label
+                              )}
+                            </>
+                          ))
+                        ) : m.credit_url ? (
+                          <a href={m.credit_url} target="_blank" rel="noopener noreferrer">
+                            {m.credit}
+                          </a>
+                        ) : (
+                          m.credit
+                        )}
+                        {m.license && (
+                          <>
+                            ,{' '}
+                            {m.license_url ? (
+                              <a href={m.license_url} target="_blank" rel="noopener noreferrer">
+                                {m.license}
+                              </a>
+                            ) : (
+                              m.license
+                            )}
+                          </>
+                        )}
+                        .
+                      </p>
+                    )}
+                  </div>
+                )}
+                {m.video && (
+                  <div class="milestone-video-wrap">
+                    <div class:list={['milestone-video-box', { 'milestone-video-box--light': m.video.light_bg }]}>
+                      <span class="mini-movie-tag">▶ MOVIE</span>
+                      <video
+                        src={m.video.src}
+                        poster={m.video.poster}
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        controls
+                        aria-label={m.video.alt}
+                      />
+                    </div>
+                    {(m.credit || (m.credits && m.credits.length > 0) || m.license) && (
+                      <p class="milestone-credit">
+                        From{' '}
+                        {m.credits && m.credits.length > 0 ? (
+                          m.credits.map((c, idx) => (
+                            <>
+                              {idx > 0 && ' · '}
+                              {c.url ? (
+                                <a href={c.url} target="_blank" rel="noopener noreferrer">
+                                  {c.label}
+                                </a>
+                              ) : (
+                                c.label
+                              )}
+                            </>
+                          ))
+                        ) : m.credit_url ? (
+                          <a href={m.credit_url} target="_blank" rel="noopener noreferrer">
+                            {m.credit}
+                          </a>
+                        ) : (
+                          m.credit
+                        )}
+                        {m.license && (
+                          <>
+                            ,{' '}
+                            {m.license_url ? (
+                              <a href={m.license_url} target="_blank" rel="noopener noreferrer">
+                                {m.license}
+                              </a>
+                            ) : (
+                              m.license
+                            )}
+                          </>
+                        )}
+                        .
+                      </p>
+                    )}
+                  </div>
+                )}
+                {m.image && (
+                  <div class="milestone-img-wrap">
+                    <div class="milestone-img-box">
+                      <img src={m.image.src} alt={m.image.alt} loading="lazy" />
+                    </div>
+                  </div>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="team">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <span class="kicker" style="color: var(--imaging);">PEOPLE</span>
+            <h2>Imaging team</h2>
+          </div>
+          <a href="/people/" class="band-link">Everyone in the lab →</a>
+        </div>
+        <div class="team-grid">
+          {
+            imagingTeam.map((person) => (
+              <div class="card team-mini">
+                <PersonAvatar person={person} size={58} />
+                <div>
+                  <strong>{person.name}</strong>
+                  <div class="team-role">{person.role}</div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline src="/scripts/gallery.js"></script>
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-milestone-videos]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-mv-stage]');
+    const vids = [...root.querySelectorAll<HTMLVideoElement>('[data-mv-item]')];
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-mv-btn]')];
+    if (!vids.length) return;
+    let current = 0;
+
+    const show = (next: number, playNow = true) => {
+      current = (next + vids.length) % vids.length;
+      vids.forEach((v, i) => {
+        const active = i === current;
+        v.hidden = !active;
+        if (active) {
+          stage?.classList.toggle('milestone-video-box--light', v.dataset.lightBg === 'true');
+          v.currentTime = 0;
+          if (playNow && !reduceMotion) v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === current)));
+    };
+
+    btns.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+    vids.forEach((v, i) => {
+      v.addEventListener('ended', () => {
+        if (i === current) show(current + 1, true);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-auto-gallery]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-auto-slide]')];
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-auto-btn]')];
+    if (slides.length < 2) return;
+    let idx = 0;
+    let paused = false;
+
+    const show = (next: number) => {
+      idx = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+    };
+
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => show(i));
+    });
+
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', () => { paused = false; });
+
+    if (!reduceMotion) {
+      setInterval(() => {
+        if (!paused) show(idx + 1);
+      }, 4500);
+    }
+  });
+</script>
+
+<style>
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    font-size: 15px;
+    color: var(--dr-text-2);
+  }
+  .byline a { color: #FFFFFF; text-decoration: none; }
+  .byline img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--dr-bg);
+  }
+
+  .hero-fig { margin: 0; }
+  .hero-video-box {
+    background: #000000;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--dr-line);
+  }
+  .hero-fig video {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: contain;
+  }
+  .hero-fig figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--dr-text-3);
+  }
+  .hero-fig figcaption a {
+    color: var(--imaging-on-dark);
+    text-decoration: none;
+  }
+  .hero-fig figcaption a:hover {
+    text-decoration: underline;
+  }
+
+  .band { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .band h2 { font-size: 32px; font-weight: 700; letter-spacing: -0.025em; margin: 10px 0 20px; }
+  .band-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .band-link { color: var(--imaging); font-weight: 600; text-decoration: none; }
+  .band-link:hover { text-decoration: underline; }
+  .band-sub { color: var(--ink-4); margin: -12px 0 24px; font-size: 17px; }
+
+  .stories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .story-card { display: flex; flex-direction: column; }
+  .story-card:hover { border-color: var(--imaging); }
+  .story-card h3 { margin: 0 0 10px; font-size: 20px; }
+  .story-card p { margin: 0 0 16px; font-size: 15px; color: var(--ink-3); }
+  .story-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .story-papers {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .story-papers a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+  }
+  .sp-cite {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--imaging);
+  }
+  .sp-title {
+    font-size: 13.5px;
+    line-height: 1.38;
+    color: var(--ink-2);
+  }
+  .story-papers a:hover .sp-title {
+    color: var(--imaging);
+    text-decoration: underline;
+  }
+
+  .milestone-card { display: flex; flex-direction: column; }
+  .milestone-card h3 { margin: 12px 0 8px; font-size: 20px; }
+  .milestone-card p { margin: 0; font-size: 14.5px; color: var(--ink-3); }
+  .auto-gallery { margin-top: 16px; }
+  .auto-stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .auto-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+  .auto-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .auto-bar {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+  }
+  .auto-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .auto-pill {
+    border: 1px solid var(--line-2);
+    background: var(--bg);
+    color: var(--ink-4);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .auto-pill[aria-pressed="true"] {
+    background: var(--imaging);
+    border-color: var(--imaging);
+    color: #FFFFFF;
+  }
+  .milestone-credit {
+    margin-top: 8px !important;
+    font-family: var(--mono);
+    font-size: 11px !important;
+    color: var(--ink-5) !important;
+  }
+  .milestone-credit a { color: var(--imaging); }
+  .milestone-video-wrap { margin-top: 16px; }
+  .milestone-video-box {
+    position: relative;
+    background: #000000;
+    border: 1px solid var(--dr-line);
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+  }
+  .milestone-video-box--light {
+    background: #FFFFFF;
+    border-color: var(--line);
+  }
+  .milestone-video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .mini-movie-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(8, 8, 10, 0.85);
+    color: #FFFFFF;
+  }
+  .milestone-img-wrap { margin-top: 16px; }
+  .milestone-img-box {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .milestone-img-box img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tool-card:hover { border-color: var(--imaging); }
+  .tool-card h3 { margin: 12px 0 6px; font-size: 17px; }
+  .tool-card p { margin: 0; font-size: 14.5px; color: var(--ink-4); }
+
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .team-mini { display: flex; align-items: center; gap: 14px; padding: 16px; }
+  .team-mini:hover { border-color: var(--imaging); }
+  .team-role { font-size: 13.5px; color: var(--ink-5); }
+
+  @media (max-width: 1024px) {
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .stories-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .stories-grid, .tools-grid, .team-grid { grid-template-columns: 1fr; }
+  }
+</style>

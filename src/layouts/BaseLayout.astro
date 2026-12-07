@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+  darkroom?: boolean;
+  navAccent?: string;
+  footerAddress?: string;
+}
+
+const {
+  title,
+  description = '808 Light Labs at Case Western Reserve University — Light for therapy and imaging.',
+  current = '/',
+  darkroom = false,
+  navAccent = '#FB923C',
+  footerAddress = 'Case Western Reserve University · Cleveland, OH',
+} = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/therapy/', label: 'Therapy' },
+  { href: '/imaging/', label: 'Imaging' },
+  { href: '/people/', label: 'People' },
+  { href: '/publications/', label: 'Publications' },
+  { href: '/patents-companies/', label: 'Patents & Companies' },
+  { href: '/funding/', label: 'Funding' },
+  { href: '/resources/', label: 'Resources' },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo-808.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class:list={[darkroom ? 'page-darkroom' : 'theme-darktop']}
+    style={`--nav-accent:${navAccent};`}
+  >
+    <div class="site-header-band">
+      <header class:list={['site-header', darkroom ? 'wrap--wide' : 'wrap']}>
+        <a class="brand" href="/">
+          <img src="/assets/logo-808.svg" alt="" width="58" height="58" />
+          <span>808 Light Labs</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>
+          Menu
+        </button>
+
+        <nav class="nav" id="main-nav" aria-label="Main">
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                aria-current={current === link.href ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            ))
+          }
+          <a
+            class="btn-contact"
+            href="/contact/"
+            aria-current={current === '/contact/' ? 'page' : undefined}
+          >
+            Contact
+          </a>
+        </nav>
+      </header>
+    </div>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class:list={['footer-inner', darkroom ? 'wrap--wide' : 'wrap']}>
+        <span>808 Light Labs · Light for therapy and imaging · {footerAddress}</span>
+        <div class="footer-links">
+          {current === '/' && <a href="/contact/">Join</a>}
+          <a href="/patents-companies/">Patents &amp; Companies</a>
+          <a href="/funding/">Funding</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector('[data-nav-toggle]');
+      const nav = document.getElementById('main-nav');
+      toggle?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(Boolean(open)));
+      });
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('video[autoplay]').forEach((v) => {
+          v.removeAttribute('autoplay');
+          (v as HTMLVideoElement).pause();
+        });
+      }
+    </script>
+  </body>
+</html>

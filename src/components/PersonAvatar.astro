@@ -1,0 +1,72 @@
+---
+import type { Person } from '../lib/data';
+import { getInitials } from '../lib/data';
+
+interface Props {
+  person: Person;
+  size?: number;
+  variant?: 'circle' | 'portrait';
+}
+
+const { person, size = 72, variant = 'circle' } = Astro.props;
+
+const fallbackBg =
+  person.pillar === 'T'
+    ? 'linear-gradient(135deg, #FDBA74, #F43F5E)'
+    : person.pillar === 'I'
+      ? 'linear-gradient(135deg, #C4B5FD, #6366F1)'
+      : 'linear-gradient(135deg, #FDBA74 0%, #C2410C 30%, #6D28D9 70%, #6366F1 100%)';
+
+const initials = getInitials(person.name);
+const height = variant === 'portrait' ? Math.round(size * 1.2) : size;
+---
+
+<div
+  class:list={['avatar', `avatar--${variant}`, `avatar--pillar-${person.pillar.toLowerCase()}`]}
+  style={`width:${size}px;height:${height}px;${variant === 'circle' ? `background:${fallbackBg};` : ''}`}
+>
+  {
+    person.photo ? (
+      <img src={`/assets/people/${person.photo}`} alt={person.name} loading="lazy" />
+    ) : (
+      <span>{initials}</span>
+    )
+  }
+</div>
+
+<style>
+  .avatar {
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 16px;
+    border: 1px solid var(--line);
+  }
+  .avatar--portrait {
+    border-radius: 4px;
+    background: #121116;
+    border: 1px solid #2A2736;
+    color: var(--dr-text-2);
+    font-size: 20px;
+    letter-spacing: 0.06em;
+  }
+  .avatar--portrait.avatar--pillar-t {
+    box-shadow: inset 0 2px 0 rgba(251, 146, 60, 0.55);
+    color: var(--therapy-on-dark);
+  }
+  .avatar--portrait.avatar--pillar-i {
+    box-shadow: inset 0 2px 0 rgba(167, 139, 250, 0.55);
+    color: var(--imaging-on-dark);
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+</style>

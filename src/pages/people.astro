@@ -1,0 +1,705 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PersonAvatar from '../components/PersonAvatar.astro';
+import { loadYaml, type PeopleData } from '../lib/data';
+
+const people = loadYaml<PeopleData>('people.yml');
+---
+
+<BaseLayout
+  title="People — 808 Light Labs"
+  current="/people/"
+  darkroom={true}
+  navAccent="#EDEAE3"
+>
+  <main>
+    <section class="dr-hero">
+      <div class="wrap--wide">
+        <span class="kicker" style="color: var(--dr-text-3);">PEOPLE</span>
+        <h1>
+          Engineers, physicians and scientists, <span class="em-t">treating</span> and{' '}
+          <span class="em-i">seeing</span> with light.
+        </h1>
+        <p class="hero-intro">
+          Meet the faculty, staff, postdocs, graduate students and alumni of 808 Light Labs at CWRU Biomedical
+          Engineering.
+        </p>
+
+        <div class="control-bar">
+          <div class="filter-tabs" role="group" aria-label="Filter team by pillar">
+            <button class="filter-tab active" type="button" data-pillar="all" aria-pressed="true">
+              All
+            </button>
+            <button class="filter-tab filter-tab--t" type="button" data-pillar="T" aria-pressed="false">
+              <span class="dot dot--t" aria-hidden="true"></span>
+              Light as Therapy
+            </button>
+            <button class="filter-tab filter-tab--i" type="button" data-pillar="I" aria-pressed="false">
+              <span class="dot dot--i" aria-hidden="true"></span>
+              Imaging with Light
+            </button>
+          </div>
+
+          <nav class="index-links" aria-label="Page sections">
+            <a href="#directors">Investigators</a>
+            <a href="#collaborators">Collaborators</a>
+            <a href="#alumni">Alumni</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap--wide body-wrap">
+      <section class="section" id="directors">
+        <div class="sec-head">
+          <h2 class="sec-title">Principal Investigators</h2>
+        </div>
+
+        <div class="directors-grid">
+          {
+            people.directors.map((d) => (
+              <article
+                class:list={['director-entry', `pillar-${d.pillar.toLowerCase()}`]}
+                data-person
+                data-pillar={d.pillar}
+              >
+                <div class="director-layout">
+                  <div class="director-photo">
+                    <PersonAvatar person={d} size={164} variant="portrait" />
+                  </div>
+                  <div class="director-copy">
+                    {d.tag && (
+                      <div class="pillar-label">
+                        {d.pillar === 'B' ? (
+                          <>
+                            <span class="dot dot--t" aria-hidden="true"></span>
+                            <span class="dot dot--i" aria-hidden="true"></span>
+                          </>
+                        ) : (
+                          <span
+                            class:list={['dot', d.pillar === 'T' ? 'dot--t' : 'dot--i']}
+                            aria-hidden="true"
+                          ></span>
+                        )}
+                        <span>{d.tag}</span>
+                      </div>
+                    )}
+                    <h3>{d.name}</h3>
+                    <div class="role">{d.role}</div>
+                    {d.bio && <p class="bio">{d.bio}</p>}
+                    <div class="person-links">
+                      {d.orcid && (
+                        <a href={d.orcid} target="_blank" rel="noopener noreferrer">
+                          ORCID ↗
+                        </a>
+                      )}
+                      {d.scholar && (
+                        <a href={d.scholar} target="_blank" rel="noopener noreferrer">
+                          Scholar ↗
+                        </a>
+                      )}
+                      {d.linkedin && (
+                        <a href={d.linkedin} target="_blank" rel="noopener noreferrer">
+                          LinkedIn ↗
+                        </a>
+                      )}
+                      {d.email && <a href={`mailto:${d.email}`}>Email</a>}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      {
+        people.groups.map((group) => (
+          <section class="section" id={group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+            <div class="sec-head">
+              <h2 class="sec-title">{group.title}</h2>
+            </div>
+            <div class:list={['members-grid', { 'members-grid--two': group.people.length === 2 }]}>
+              {group.people.map((m) => (
+                <article
+                  class:list={['member-entry', `pillar-${m.pillar.toLowerCase()}`]}
+                  data-person
+                  data-pillar={m.pillar}
+                >
+                  <div class="member-head">
+                    <PersonAvatar person={m} size={108} variant="portrait" />
+                    <div class="member-id">
+                      <div class="pillar-label">
+                        <span
+                          class:list={['dot', m.pillar === 'T' ? 'dot--t' : 'dot--i']}
+                          aria-hidden="true"
+                        ></span>
+                        <span>{m.pillar === 'T' ? 'Therapy' : m.pillar === 'I' ? 'Imaging' : 'Both'}</span>
+                      </div>
+                      <h3>{m.name}</h3>
+                      <div class="role">{m.role}</div>
+                    </div>
+                  </div>
+                  {m.focus && <p class="focus">{m.focus}</p>}
+                  <div class="person-links">
+                    {m.orcid && (
+                      <a href={m.orcid} target="_blank" rel="noopener noreferrer">
+                        ORCID ↗
+                      </a>
+                    )}
+                    {m.scholar && (
+                      <a href={m.scholar} target="_blank" rel="noopener noreferrer">
+                        Scholar ↗
+                      </a>
+                    )}
+                    {m.linkedin && (
+                      <a href={m.linkedin} target="_blank" rel="noopener noreferrer">
+                        LinkedIn ↗
+                      </a>
+                    )}
+                    {m.email && <a href={`mailto:${m.email}`}>Email</a>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+
+      {people.collaborators && people.collaborators.length > 0 && (
+        <section class="section" id="collaborators">
+          <div class="sec-head">
+            <h2 class="sec-title">Collaborators</h2>
+          </div>
+          <div class="collab-grid">
+            {people.collaborators.map((group) => (
+              <article
+                class:list={['collab-col', `pillar-${group.pillar.toLowerCase()}`]}
+                data-person
+                data-pillar={group.pillar}
+              >
+                <div class="collab-head">
+                  <div class="pillar-label">
+                    <span
+                      class:list={['dot', group.pillar === 'T' ? 'dot--t' : 'dot--i']}
+                      aria-hidden="true"
+                    ></span>
+                    <span>{group.pillar === 'T' ? 'Therapy' : 'Imaging'}</span>
+                  </div>
+                  <h3>{group.area}</h3>
+                </div>
+                <ul class="collab-list">
+                  {group.people.map((c) => (
+                    <li>
+                      {c.url ? (
+                        <a href={c.url} target="_blank" rel="noopener noreferrer" class="collab-link">
+                          <strong>
+                            {c.name} <span class="arrow" aria-hidden="true">↗</span>
+                          </strong>
+                          <span>{c.affiliation}</span>
+                        </a>
+                      ) : (
+                        <div class="collab-static">
+                          <strong>{c.name}</strong>
+                          <span>{c.affiliation}</span>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="section section--last" id="alumni">
+        <div class="sec-head">
+          <h2 class="sec-title">Alumni</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="alumni-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>In the lab</th>
+                <th>Now</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                people.alumni.map((a) => (
+                  <tr data-person data-pillar={a.pillar}>
+                    <td class="alumni-name">{a.name}</td>
+                    <td class="alumni-role">{a.role}</td>
+                    <td class="alumni-now">{a.now}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll('[data-pillar][type="button"]');
+  const items = document.querySelectorAll<HTMLElement>('[data-person]');
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = (btn as HTMLElement).dataset.pillar || 'all';
+      tabs.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('active', on);
+      });
+      items.forEach((el) => {
+        const p = el.dataset.pillar;
+        el.hidden = target !== 'all' && p !== 'B' && p !== target;
+      });
+    });
+  });
+</script>
+
+<style>
+  .dr-hero {
+    padding: 56px 0 0;
+  }
+
+  .dr-hero h1 {
+    margin: 16px 0 20px;
+    color: #FFFFFF;
+    font-size: clamp(38px, 4.4vw, 56px);
+    line-height: 1.01;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    max-width: 24ch;
+  }
+
+  .em-t { color: var(--therapy-on-dark); }
+  .em-i { color: var(--imaging-on-dark); }
+
+  .dr-hero .hero-intro {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--dr-text-2);
+    max-width: 58ch;
+  }
+
+  .control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    margin-top: 44px;
+    border-bottom: 1px solid var(--dr-line);
+  }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+  }
+
+  .filter-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 0 14px;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    color: var(--dr-muted);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .filter-tab:hover {
+    color: var(--dr-text);
+  }
+
+  .filter-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: #FFFFFF;
+  }
+
+  .filter-tab--t.active {
+    border-bottom-color: var(--therapy-on-dark);
+  }
+
+  .filter-tab--i.active {
+    border-bottom-color: var(--imaging-on-dark);
+  }
+
+  .index-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .index-links a {
+    color: var(--dr-faint);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .index-links a:hover {
+    color: var(--dr-text);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .dot--t { background: var(--therapy-on-dark); }
+  .dot--i { background: var(--imaging-on-dark); }
+
+  .pillar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--dr-muted);
+  }
+
+  .body-wrap {
+    padding-top: 12px;
+    padding-bottom: 88px;
+  }
+
+  .section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--dr-line);
+  }
+
+  .section--last {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 32px;
+  }
+
+  .sec-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+
+  /* Principal Investigators */
+  .directors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+  }
+
+  .director-entry {
+    border-top: 2px solid var(--dr-line);
+    padding-top: 28px;
+  }
+
+  .director-entry.pillar-b {
+    border-image: linear-gradient(90deg, var(--therapy-on-dark) 0%, var(--imaging-on-dark) 100%) 1;
+  }
+
+  .director-entry.pillar-t {
+    border-top-color: var(--therapy-on-dark);
+  }
+
+  .director-entry.pillar-i {
+    border-top-color: var(--imaging-on-dark);
+  }
+
+  .director-layout {
+    display: grid;
+    grid-template-columns: 164px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+  }
+
+  .director-copy h3 {
+    margin: 10px 0 6px;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .role {
+    font-size: 14.5px;
+    color: var(--dr-text-3);
+    line-height: 1.45;
+  }
+
+  .bio {
+    margin: 16px 0 20px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--dr-text-2);
+  }
+
+  /* Team roster */
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 44px;
+  }
+
+  .members-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 56px;
+  }
+
+  .member-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-top: 1px solid var(--dr-line);
+    padding-top: 22px;
+    transition: border-color 0.2s ease;
+  }
+
+  .member-entry.pillar-t:hover {
+    border-top-color: rgba(251, 146, 60, 0.7);
+  }
+
+  .member-entry.pillar-i:hover {
+    border-top-color: rgba(167, 139, 250, 0.7);
+  }
+
+  .member-head {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .member-id h3 {
+    margin: 6px 0 3px;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #FFFFFF;
+    line-height: 1.25;
+  }
+
+  .focus {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--dr-text-2);
+  }
+
+  .person-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .person-links a {
+    text-decoration: none;
+    color: var(--dr-muted);
+    transition: color 0.15s ease;
+  }
+
+  .person-links a:hover {
+    color: #FFFFFF;
+  }
+
+  .pillar-t .person-links a:hover {
+    color: var(--therapy-on-dark);
+  }
+
+  .pillar-i .person-links a:hover {
+    color: var(--imaging-on-dark);
+  }
+
+  /* Collaborators */
+  .collab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 44px;
+  }
+
+  .collab-col {
+    border-top: 2px solid var(--dr-line);
+    padding-top: 20px;
+  }
+
+  .collab-col.pillar-t {
+    border-top-color: rgba(251, 146, 60, 0.75);
+  }
+
+  .collab-col.pillar-i {
+    border-top-color: rgba(167, 139, 250, 0.75);
+  }
+
+  .collab-head h3 {
+    margin: 8px 0 18px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .collab-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--dr-line);
+  }
+
+  .collab-list li {
+    border-bottom: 1px solid var(--dr-line);
+  }
+
+  .collab-link,
+  .collab-static {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 0;
+    text-decoration: none;
+  }
+
+  .collab-link strong,
+  .collab-static strong {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dr-text);
+    transition: color 0.15s ease;
+  }
+
+  .collab-link .arrow {
+    color: var(--dr-faint);
+    font-family: var(--mono);
+    font-size: 12px;
+    transition: color 0.15s ease;
+  }
+
+  .collab-link span:not(.arrow),
+  .collab-static span {
+    font-size: 13px;
+    color: var(--dr-muted);
+  }
+
+  .collab-link:hover strong {
+    color: #FFFFFF;
+  }
+
+  .pillar-t .collab-link:hover .arrow {
+    color: var(--therapy-on-dark);
+  }
+
+  .pillar-i .collab-link:hover .arrow {
+    color: var(--imaging-on-dark);
+  }
+
+  /* Alumni ledger */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .alumni-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+  }
+
+  .alumni-table th,
+  .alumni-table td {
+    text-align: left;
+    padding: 16px 16px 16px 0;
+    border-bottom: 1px solid var(--dr-line);
+  }
+
+  .alumni-table thead th {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--dr-faint);
+    padding-top: 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #353242;
+  }
+
+  .alumni-table tbody tr {
+    transition: background 0.15s ease;
+  }
+
+  .alumni-table tbody tr:hover {
+    background: var(--dr-surface);
+  }
+
+  .alumni-name {
+    font-weight: 600;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+
+  .alumni-role {
+    color: var(--dr-text-2);
+  }
+
+  .alumni-now {
+    color: var(--dr-text-3);
+  }
+
+  @media (max-width: 1080px) {
+    .directors-grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+    .members-grid,
+    .collab-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .director-layout {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .members-grid,
+    .members-grid--two,
+    .collab-grid {
+      grid-template-columns: 1fr;
+    }
+    .index-links {
+      display: none;
+    }
+  }
+</style>

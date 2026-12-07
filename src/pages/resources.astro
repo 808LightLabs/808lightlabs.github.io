@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadYaml } from '../lib/data';
+
+interface ResourceLink {
+  label: string;
+  url: string;
+}
+
+interface ResourceItem {
+  name: string;
+  pillar: 'Therapy' | 'Imaging' | 'Both';
+  kind: string;
+  desc: string;
+  authors?: string;
+  links: ResourceLink[];
+}
+
+interface ResourcesData {
+  lab_github?: string;
+  software: ResourceItem[];
+  protocols: ResourceItem[];
+  facilities: ResourceItem[];
+}
+
+const resources = loadYaml<ResourcesData>('resources.yml');
+---
+
+<BaseLayout title="Resources — 808 Light Labs" current="/resources/" navAccent="#A78BFA">
+  <main>
+    <section class="page-hero" style="--hero-accent: var(--imaging-on-dark);">
+      <div class="wrap">
+        <span class="kicker" style="color: var(--imaging-on-dark);">RESOURCES</span>
+        <h1>Open code, protocols and shared facilities.</h1>
+        <p class="hero-intro">
+          Software repositories, wet-lab and imaging protocols, and institutional core platforms built or used by 808
+          Light Labs and our collaborators.
+        </p>
+        <nav class="jump-row" aria-label="Jump to section">
+          <a class="jump-pill" href="#software">Software &amp; code</a>
+          <a class="jump-pill" href="#protocols">Protocols &amp; hardware</a>
+          <a class="jump-pill" href="#facilities">Facilities &amp; platforms</a>
+          {resources.lab_github && (
+            <a class="jump-pill" href={resources.lab_github} target="_blank" rel="noopener noreferrer">
+              Lab GitHub ↗
+            </a>
+          )}
+        </nav>
+      </div>
+    </section>
+
+    <div class="wrap body-wrap">
+      <section class="sec" id="software">
+        <span class="kicker" style="color: var(--imaging);">OPEN SOURCE</span>
+        <h2>Software &amp; code</h2>
+        <div class="ruled-list">
+          {
+            resources.software.map((item) => (
+              <article class="ruled-row res-row">
+                <div class="res-rail">
+                  <span class:list={['chip', item.pillar === 'Therapy' ? 'chip--therapy' : 'chip--imaging']}>
+                    {item.kind}
+                  </span>
+                </div>
+                <div class="res-body">
+                  <h3>{item.name}</h3>
+                  <p class="res-desc">{item.desc}</p>
+                  {item.authors && <p class="res-authors">{item.authors}</p>}
+                  <div class="res-links">
+                    {item.links.map((l) => (
+                      <a href={l.url} target="_blank" rel="noopener noreferrer">
+                        {l.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="sec" id="protocols">
+        <span class="kicker" style="color: var(--imaging);">METHODS</span>
+        <h2>Protocols &amp; open hardware</h2>
+        <div class="ruled-list">
+          {
+            resources.protocols.map((item) => (
+              <article class="ruled-row res-row">
+                <div class="res-rail">
+                  <span class:list={['chip', item.pillar === 'Therapy' ? 'chip--therapy' : 'chip--imaging']}>
+                    {item.kind}
+                  </span>
+                </div>
+                <div class="res-body">
+                  <h3>{item.name}</h3>
+                  <p class="res-desc">{item.desc}</p>
+                  <div class="res-links">
+                    {item.links.map((l) => (
+                      <a href={l.url} target="_blank" rel="noopener noreferrer">
+                        {l.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="sec sec--last" id="facilities">
+        <span class="kicker" style="color: var(--therapy);">INFRASTRUCTURE</span>
+        <h2>Facilities &amp; partner platforms</h2>
+        <div class="fac-grid">
+          {
+            resources.facilities.map((fac) => (
+              <article class:list={['fac-col', fac.pillar === 'Therapy' ? 'fac-col--therapy' : 'fac-col--imaging']}>
+                <span class:list={['chip', fac.pillar === 'Therapy' ? 'chip--therapy' : 'chip--imaging']}>
+                  {fac.kind}
+                </span>
+                <h3>{fac.name}</h3>
+                <p>{fac.desc}</p>
+                <div class="fac-links">
+                  {fac.links.map((l) => (
+                    <a
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class:list={[{ 'fac-link--therapy': fac.pillar === 'Therapy' }]}
+                    >
+                      {l.label} ↗
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .body-wrap { padding-top: 24px; padding-bottom: 84px; }
+  .sec { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .sec--last { border-bottom: 0; padding-bottom: 0; }
+  .sec h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; margin: 10px 0 26px; }
+
+  .res-row {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px 0;
+    align-items: start;
+  }
+
+  .res-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-top: 3px;
+  }
+
+  .res-body h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .res-desc {
+    margin: 0 0 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 72ch;
+  }
+
+  .res-authors {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--ink-5);
+  }
+
+  .res-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+
+  .res-links a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .res-links a:hover {
+    color: var(--imaging);
+    text-decoration: underline;
+  }
+
+  .fac-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 44px;
+  }
+
+  .fac-col {
+    border-top: 2px solid var(--line-2);
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fac-col--therapy { border-top-color: var(--therapy); }
+  .fac-col--imaging { border-top-color: var(--imaging); }
+
+  .fac-col h3 {
+    margin: 4px 0 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .fac-col p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  .fac-links {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+
+  .fac-links a {
+    color: var(--imaging);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .fac-links a.fac-link--therapy {
+    color: var(--therapy);
+  }
+
+  .fac-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .res-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .fac-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

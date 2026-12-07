@@ -1,0 +1,1469 @@
+- id: 113
+  title: "Automated detection of blink reflexes evoked by optogenetic stimulation of TRPV1-lineage corneal afferents in transgenic mice"
+  authors: "Ki-Soo Jeong, **Matthew T. McPheeters**, Anagha Chandrasekharan, Ian Beeck, Ananya Veerubhotla, Aditya Roy, Kara Wang, **Eric Y. Lu**, Samer Ghosn, **Michael W. Jenkins**, Carl Y. Saab"
+  venue: "Journal of Neuroscience Methods"
+  year: 2026
+  doi: "10.1016/j.jneumeth.2026.110952"
+  pmid: ""
+  pillar: Imaging
+  program: "Calcium imaging & optogenetics"
+  topic: "Corneal nerve calcium imaging"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 112
+  title: "Gaussifier: Fast 2D Gaussian Decomposition"
+  authors: "Yunlai Zhou, Yu Yin, **Michael W. Jenkins**, **Yehe Liu**"
+  venue: "arXiv"
+  year: 2026
+  doi: "10.48550/arXiv.2611.00032"
+  pmid: ""
+  pillar: Imaging
+  program: "Gaussian splatting"
+  topic: "Gaussian splatting"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 111
+  title: "stMCP: spatial transcriptomics with a Model Context Protocol server"
+  authors: "**J. J. Smith**, **X. Wang**, **M. McPheeters**, et al."
+  venue: "BMC Bioinformatics"
+  year: 2026
+  doi: "10.1186/s12859-026-06693-9"
+  pmid: ""
+  pillar: Imaging
+  program: "Spatial transcriptomics"
+  topic: "Spatial transcriptomics"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 110
+  title: "Multiplexed 3D virtual histology enables in situ mapping of meibomian gland innervation"
+  authors: "**Lu EY**, **Lapierre-Landry M**, **Suh J**, Widjaja-Adhi MAK, **McPheeters MT**, Golczak M, **Jenkins MW**"
+  venue: "The Ocular Surface"
+  year: 2026
+  doi: "10.1016/j.jtos.2026.09.001"
+  pmid: "42759882"
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "Cornea & dry eye"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 109
+  title: "Early coconut oil exposure suppresses chronic experimental Crohn's disease via myristic acid and enhanced regulatory T cells"
+  authors: "Rodriguez-Palacios A, Raffner Basson A, Menghini P, …, **Liu Y**, **Jenkins MW**, …, Cominelli F"
+  venue: "Nature Communications"
+  year: 2026
+  doi: "10.1038/s41467-026-74896-y"
+  pmid: "42875437"
+  pillar: Imaging
+  program: ""
+  topic: "Gut biology (collaboration)"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 108
+  title: "Differential aperture modulation enables high-fidelity 3D photoacoustic imaging"
+  authors: "M. He, Z. Kou, M. F. Michalska, Z. Gao, X. Meng, **M. W. Jenkins**, M. L. Oelze, R. Cao"
+  venue: "Photoacoustics"
+  year: 2026
+  doi: "10.1016/j.pacs.2026.100883"
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Photoacoustic imaging (collaboration)"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 107
+  title: "Corneal Innervation Research at a Crossroads: A Tool-Driven Roadmap for the Future"
+  authors: "Matynia A, Meng ID, Davis BM, …, **McPheeters MT**, **Lapierre-Landry M**, **Smith JJ**, **Wang X**, …, **Jenkins MW**, …, Saban DR"
+  venue: "Investigative Ophthalmology & Visual Science"
+  year: 2026
+  doi: "10.1167/iovs.67.6.25"
+  pmid: "42294806"
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "Cornea & dry eye"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 106
+  title: "Pharmacologic Alteration of Meibum Lipid Composition Alleviates Dry Eye Phenotype in Awat2-/- Mice"
+  authors: "Widjaja-Adhi MAK, Chung C, **Lapierre-Landry M**, Chao K, **Lu EY**, Swigris J, Walczak-Szeffer A, Golczak W, Sayegh RR, **Jenkins MW**, Golczak M"
+  venue: "Investigative Ophthalmology & Visual Science"
+  year: 2026
+  doi: "10.1167/iovs.67.6.34"
+  pmid: "42307183"
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "Cornea & dry eye"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 105
+  title: "Fix False Transparency by Noise Guided Splatting"
+  authors: "A. El Hakie, Y. Lu, Y. Yin, **M. Jenkins**, **Y. Liu**"
+  venue: "Advances in Neural Information Processing Systems (NeurIPS)"
+  year: 2026
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: "Gaussian splatting"
+  topic: "Gaussian splatting"
+  lab_led: false
+  featured: true
+  note: ""
+- id: 104
+  title: "Automated 3D segmentation of human vagus nerve fascicles and epineurium from micro-computed tomography images using anatomy-aware neural networks"
+  authors: "Zhang J, **Lapierre-Landry M**, Kalpatthi H, **Jenkins MW**, Wilson DL, Pelot NA, Shoffstall AJ"
+  venue: "Journal of Neural Engineering"
+  year: 2026
+  doi: "10.1088/1741-2552/ae33f6"
+  pmid: "41494208"
+  pillar: Imaging
+  program: "Image processing & AI"
+  topic: "Peripheral nerve imaging"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 103
+  title: "Photobiomodulation Therapy for Traumatic Spinal Cord Injury: Current Evidence and Future Directions"
+  authors: "**Romanauski BJ**, **Jenkins MW**, **Moffitt MA**"
+  venue: "Neurotrauma Reports"
+  year: 2026
+  doi: "10.1177/2689288X261456373"
+  pmid: "42539313"
+  pillar: Therapy
+  program: "Photobiomodulation"
+  topic: "Photobiomodulation for spinal cord injury"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 102
+  title: "In Vivo Biomechanical Characteristics of Human Corneas With Phase-Decorrelation OCT"
+  authors: "Blackburn BJ, Hammoud B, Asroui L, Tarib I, Susanna B, **Jenkins MW**, Randleman JB, Dupps WJ, Rollins AM"
+  venue: "Investigative Ophthalmology & Visual Science"
+  year: 2026
+  doi: "10.1167/iovs.67.1.25"
+  pmid: "41805096"
+  pillar: Imaging
+  program: ""
+  topic: "Corneal biomechanics (OCT)"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 101
+  title: "Phosphotungstic Acid Staining to Visualize the Vagus Nerve Perineurium Using Micro-CT"
+  authors: "Upadhye AR, Cintron E, Zhang J, Coleman J, **Kolluru C**, **Jenkins MW**, Wilson D, Pelot NA, Shoffstall AJ"
+  venue: "Journal of Neuroimaging"
+  year: 2025
+  doi: "10.1111/jon.70040"
+  pmid: "40207700"
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "Peripheral nerve imaging"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 100
+  title: "Non-contact confocal calcium imaging of in vivo murine corneal nerves"
+  authors: "**Matthew T. McPheeters**, Brecken J. Blackburn, **Eric Y. Lu**, Made Airanthi K. Widjaja-Adhi, Andrew M. Rollins, Marcin Golczak, William J. Dupps, **Michael W. Jenkins**"
+  venue: "Biomedical Optics Express"
+  year: 2025
+  doi: "10.1364/BOE.543333"
+  pmid: ""
+  pillar: Imaging
+  program: "3D calcium imaging"
+  topic: "Corneal nerve calcium imaging"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 96
+  title: "Fundamentals of DNA methylation in development"
+  authors: "Gillespie CA, Chowdhury A, Quinn KA, **Jenkins MW**, Rollins AM, Watanabe M, **Ford SM**"
+  venue: "Pediatric Research"
+  year: 2025
+  doi: "10.1038/s41390-024-03674-7"
+  pmid: "39658604"
+  pillar: Imaging
+  program: ""
+  topic: "Developmental biology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 99
+  title: "A Simple and Fast Optical Clearing Method for Whole-Mount Fluorescence In Situ Hybridization (FISH) Imaging"
+  authors: "**J. Suh**, **Y. Liu**, **J. Smith**, M. Watanabe, A. Rollins, **M. Jenkins**"
+  venue: "Journal of Biophotonics"
+  year: 2024
+  doi: "10.1002/jbio.202400258"
+  pmid: "39389582"
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "3D & slide-free microscopy"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 98
+  title: "bit2bit: 1-bit quanta video reconstruction via self-supervised photon prediction"
+  authors: "**Y. Liu**, A. Krull, H. Basevi, A. Leonardis, **M. W. Jenkins**"
+  venue: "Advances in Neural Information Processing Systems (NeurIPS)"
+  year: 2024
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: "Image processing & AI"
+  topic: "Image analysis & AI"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 97
+  title: "Quantifying the Corneal Nerve Whorl Pattern"
+  authors: "**M. Lapierre-Landry**, **E. Y. Lu**, **M. T. McPheeters**, M. A. K. Widjaja-Adhi, D. L. Wilson, R. R. Sayegh, P. R. Taylor, M. Golczak, **M. W. Jenkins**"
+  venue: "Translational Vision Science & Technology"
+  year: 2024
+  doi: "10.1167/tvst.13.12.11"
+  pmid: "39656164"
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "Cornea & dry eye"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 95
+  title: "Transient Selective Neural Inhibition via PBM"
+  authors: "**Jenkins MW**, **Buzza A**, **Skubal AC**, **Moffitt MA**, Anders JJ"
+  venue: "Photobiomodul Photomed Laser Surg"
+  year: 2024
+  doi: "10.1089/photob.2024.0065"
+  pmid: "39158381"
+  pillar: Therapy
+  program: "tSNIP"
+  topic: "tSNIP / photobiomodulation for pain"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 94
+  title: "Direct Photobiomodulation Therapy on the Sciatic Nerve Significantly Attenuates Acute Nociceptive Sensitivity Without Affecting Motor Output"
+  authors: "**Buzza AS**, Cousins H, Tapas KE, Anders JJ, Lewis SJ, **Jenkins MW**, **Moffitt MA**"
+  venue: "Neuromodulation"
+  year: 2024
+  doi: "10.1016/j.neurom.2024.04.011"
+  pmid: "38958630"
+  pillar: Therapy
+  program: "tSNIP"
+  topic: "tSNIP / photobiomodulation for pain"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 93
+  title: "NerveTracker: a Python-based software toolkit for visualizing and tracking groups of nerve fibers in serial block-face microscopy with ultraviolet surface excitation images"
+  authors: "**Kolluru C**, Joseph N, **Seckler J**, Fereidouni F, Levenson R, Shoffstall A, **Jenkins M**, Wilson D"
+  venue: "Journal of Biomedical Optics"
+  year: 2024
+  doi: "10.1117/1.JBO.29.7.076501"
+  pmid: "38912214"
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "Peripheral nerve imaging"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 92
+  title: "Photobiomodulation for pain relief: Model-based estimates of effective doses of light at the neural target"
+  authors: "**Buzza A**, Tapas K, Anders J, **Jenkins M**, **Moffitt M**"
+  venue: "J Photochem Photobiol B: Biology"
+  year: 2024
+  doi: "10.1016/j.jphotobiol.2024.112929"
+  pmid: "38759478"
+  pillar: Therapy
+  program: "tSNIP; Photobiomodulation"
+  topic: "tSNIP / photobiomodulation for pain"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 91
+  title: "Selective neural inhibition via photobiomodulation alleviates behavioral hypersensitivity associated with small sensory fiber activation"
+  authors: "**Buzza A**, Tapas K, **Zhuo J**, Anders JJ, Lewis SJ, **Jenkins MW**, **Moffitt M**"
+  venue: "Lasers in Surgery and Medicine"
+  year: 2024
+  doi: "10.1002/lsm.23762"
+  pmid: "38291819"
+  pillar: Therapy
+  program: "tSNIP"
+  topic: "tSNIP / photobiomodulation for pain"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 90
+  title: "Infrared light elicits endothelium-dependent vasodilation in isolated occipital arteries of the rat via soluble guanylyl cyclase-dependent mechanisms"
+  authors: "Lewis THJ, **Zhuo J**, McClellan JX, Getsy PM, Ryan RM, **Jenkins MW**, Lewis SJ"
+  venue: "Frontiers in Physiology"
+  year: 2023
+  doi: "10.3389/fphys.2023.1219998"
+  pmid: "37664436"
+  pillar: Therapy
+  program: ""
+  topic: "Infrared effects on blood vessels"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 89
+  title: "Deep-learning segmentation of fascicles from microCT of the human vagus nerve"
+  authors: "Buyukcelik ON, **Lapierre-Landry M**, **Kolluru C**, Upadhye AR, Marshall DP, Pelot NA, Ludwig KA, Gustafson KJ, Wilson DL, **Jenkins MW**, Shoffstall AJ"
+  venue: "Frontiers in Neuroscience"
+  year: 2023
+  doi: "10.3389/fnins.2023.1169187"
+  pmid: "37332862"
+  pillar: Imaging
+  program: "Image processing & AI"
+  topic: "Peripheral nerve imaging"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 88
+  title: "Segmentation of beating embryonic heart structures from 4-D OCT images using deep learning"
+  authors: "Ling S, Blackburn BJ, **Jenkins MW**, Watanabe M, **Ford SM**, **Lapierre-Landry M**, Rollins AM"
+  venue: "Biomedical Optics Express"
+  year: 2023
+  doi: "10.1364/BOE.481657"
+  pmid: "37206115"
+  pillar: Imaging
+  program: "Image processing & AI"
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 87
+  title: "Digital labeling for 3D histology: segmenting blood vessels without a vascular contrast agent using deep learning"
+  authors: "**Lapierre-Landry M**, **Liu Y**, Bayat M, Wilson DL, **Jenkins MW**"
+  venue: "Biomedical Optics Express"
+  year: 2023
+  doi: "10.1364/BOE.480230"
+  pmid: "37342724"
+  pillar: Imaging
+  program: "Image processing & AI"
+  topic: "Image analysis & AI"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 86
+  title: "Phase-Decorrelation Optical Coherence Tomography Measurement of Cold-Induced Nuclear Cataract"
+  authors: "Blackburn BJ, **McPheeters MT**, **Jenkins MW**, Dupps WJ Jr, Rollins AM"
+  venue: "Translational Vision Science & Technology"
+  year: 2023
+  doi: "10.1167/tvst.12.3.25"
+  pmid: "36971678"
+  pillar: Imaging
+  program: ""
+  topic: "Corneal biomechanics (OCT)"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 85
+  title: "Selective Infrared Neural Inhibition Can Be Reproduced by Resistive Heating"
+  authors: "**Zhuo J**, Weidrick CE, **Liu Y**, **Moffitt MA**, Jansen ED, Chiel HJ, **Jenkins MW**"
+  venue: "Neuromodulation"
+  year: 2023
+  doi: "10.1016/j.neurom.2022.12.004"
+  pmid: "36707292"
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 84
+  title: "Use of an invertebrate animal model (Aplysia californica) to develop novel neural interfaces for neuromodulation"
+  authors: "**Zhuo J**, Gill JP, Jansen ED, **Jenkins MW**, Chiel HJ"
+  venue: "Frontiers in Neuroscience"
+  year: 2022
+  doi: "10.3389/fnins.2022.1080027"
+  pmid: "36620467"
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 83
+  title: "Two single-axis scanners make a virtual gimbaled scanner"
+  authors: "**Y. Liu**, **M. W. Jenkins**"
+  venue: "Optics Letters"
+  year: 2022
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "3D & slide-free microscopy"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 82
+  title: "Fascicles split or merge every ~560 microns within the human cervical vagus nerve"
+  authors: "A. R. Upadhye, **C. Kolluru**, L. Druschel, …, **M. W. Jenkins**, …, A. J. Shoffstall"
+  venue: "Journal of Neural Engineering"
+  year: 2022
+  doi: "10.1088/1741-2552/ac9643"
+  pmid: ""
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "Peripheral nerve imaging"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 81
+  title: "Automated endocardial cushion segmentation and cellularization quantification in developing hearts using optical coherence tomography"
+  authors: "S. Ling, J. Chen, **M. Lapierre-Landry**, **J. Suh**, **Y. Liu**, **M. W. Jenkins**, M. Watanabe, **S. M. Ford**, A. M. Rollins"
+  venue: "Biomedical Optics Express"
+  year: 2022
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: "Image processing & AI"
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 80
+  title: "S-nitroso-L-cysteine stereoselectively blunts the adverse effects of morphine on breathing and arterial blood gas chemistry while promoting analgesia"
+  authors: "P. M. Getsy, A. P. Young, J. N. Bates, S. M. Baby, **J. M. Seckler**, A. Grossfield, Y Hsieh, T. H. J. Lewis, **M. W. Jenkins**, B. Gaston, S. J. Lewis"
+  venue: "Biomedicine & Pharmacotherapy"
+  year: 2022
+  doi: ""
+  pmid: ""
+  pillar: null
+  program: ""
+  topic: "Pharmacology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 79
+  title: "Analysis of the distribution of vagal afferent projections from different peripheral organs to the nucleus of the solitary tract in rats"
+  authors: "J. K. Bassi, A. A. Connelly, A. G. Butler, **Y. Liu**, A. Ghanbari, D. G. S. Farmer, **M. W. Jenkins**, M. R. Melo, S. McDougall, A. M. Allen"
+  venue: "Journal of Comparative Neurology"
+  year: 2022
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "Peripheral nerve imaging"
+  lab_led: false
+  featured: false
+  note: " Cover Image"
+- id: 78
+  title: "Imaging peripheral nerve micro-anatomy with MUSE, 2D and 3D approaches"
+  authors: "**C. Kolluru**, A. Todd, A. Upadhye, **Y. Liu**, M. Y. Berezin, F. Fereidouni, R. M. Levenson, Y. Wang, A. Shoffstall, **M. W. Jenkins**, D. L. Wilson"
+  venue: "Scientific Reports"
+  year: 2022
+  doi: "10.1038/s41598-022-14166-1"
+  pmid: ""
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "Peripheral nerve imaging"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 77
+  title: "Slide over: advances in slide-free optical microscopy as drivers of diagnostic pathology"
+  authors: "**Y. Liu**, R. M. Levenson, **M. W. Jenkins**"
+  venue: "American Journal of Pathology"
+  year: 2022
+  doi: "10.1016/j.ajpath.2021.10.010"
+  pmid: ""
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "3D & slide-free microscopy"
+  lab_led: true
+  featured: false
+  note: " Invited paper"
+- id: 76
+  title: "CompassLSM: axially swept light-sheet microscope made simple"
+  authors: "**Y. Liu**, A. M. Rollins, **M. W. Jenkins**"
+  venue: "Biomedical Optics Express"
+  year: 2021
+  doi: "10.1364/BOE.440292"
+  pmid: ""
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "3D & slide-free microscopy"
+  lab_led: true
+  featured: true
+  note: " Cover image;  Editor’s pick/Top downloaded paper of the month;  Honorable mention 2nd best paper published 2021-2023"
+- id: 75
+  title: "Polarization sensitive optical coherence tomography monitoring of percutaneous radiofrequency ablation in left atrium of living swine"
+  authors: "X. Zhao, O. Ziv, R. Mahammadpour, B. Crosby, W. J. Hoyt, **M. W. Jenkins**, C. Snyder, C. Hendon, K. R. Laurita, A. M. Rollins"
+  venue: "Scientific Reports"
+  year: 2021
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 74
+  title: "Characterization of endothelium-dependent and –independent processes in occipital artery of the rat: Relevance to control of blood flow to nodose sensory cells"
+  authors: "T. H. J. Lewis, P. M. Getsy, J. F. Peroni, R. M. Ryan, **M. W. Jenkins**, S. J. Lewis"
+  venue: "Journal of Applied Physiology"
+  year: 2021
+  doi: ""
+  pmid: ""
+  pillar: null
+  program: ""
+  topic: "Pharmacology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 73
+  title: "Systemic Administration of Tempol Attenuates the Cardiorespiratory Depressant Effects of Fentanyl"
+  authors: "S. Baby, R. Gruber, J. Discala, V. Puskovic, N. Jose, F. Cheng, **M. Jenkins**, **J. Seckler**, S. Lewis"
+  venue: "Frontiers in Pharmacology"
+  year: 2021
+  doi: ""
+  pmid: ""
+  pillar: null
+  program: ""
+  topic: "Pharmacology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 72
+  title: "Nuclei detection for 3D microscopy with a fully convolutional regression network"
+  authors: "**M. Lapierre-Landry**, Z. Liu, S. Ling, M. Bayat, D. L. Wilson, **M. W. Jenkins**"
+  venue: "IEEE Access"
+  year: 2021
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: "Image processing & AI"
+  topic: "Image analysis & AI"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 71
+  title: "Prenatal ethanol exposure impairs the conduction delay at the atrioventricular junction in the looping heart"
+  authors: "S. Ling, **M. W. Jenkins**, M. Watanabe, **S. M. Ford**, A. M. Rollins"
+  venue: "Am J Physiol Heart Circ Physiol"
+  year: 2021
+  doi: "10.1152/ajpheart.00107.2021"
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 70
+  title: "Glutathione ethyl ester reverses the deleterious effects of fentanyl on ventilation and arterial blood-gas chemistry while prolonging fentanyl-induced analgesia"
+  authors: "**M. W. Jenkins**, F. Khalid, S. M. Baby, W. J. May, A. P. Young, J. N. Bates, F. Cheng, **J. M. Seckler**, S. J. Lewis"
+  venue: "Scientific Reports"
+  year: 2021
+  doi: ""
+  pmid: ""
+  pillar: null
+  program: ""
+  topic: "Pharmacology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 69
+  title: "Optimizing thermal block length during infrared neural inhibition to minimize temperature thresholds"
+  authors: "J. Ford, M. Ganguly, **J. Zhuo**, **M. McPheeters**, **M. W. Jenkins**, H. J. Chiel, E. D. Jansen"
+  venue: "Journal of Neural Engineering"
+  year: 2021
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 68
+  title: "Pocket MUSE: an affordable, versatile and high performance fluorescence microscope using a smartphone"
+  authors: "**Y. Liu**, A. M. Rollins, R. M. Levenson, F. Fereidouni, **M. W. Jenkins**"
+  venue: "Communications Biology"
+  year: 2021
+  doi: "10.1038/s42003-021-01860-5"
+  pmid: ""
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "3D & slide-free microscopy"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 67
+  title: "Glucose can lower the threshold for infrared inhibition"
+  authors: "**J. Zhuo**, Z. Ou, Y. Zhang, E. M. Jackson, S. S. Shankar, **M. T. McPheeters**, E. D. Jansen, H. J. Chiel, **M. W. Jenkins**"
+  venue: "Neurophotonics"
+  year: 2021
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 66
+  title: "Glutathione protects the developing heart from defects and global DNA hypomethylation induced by prenatal alcohol exposure"
+  authors: "S. Jawaid, J. P. Strainic, J. Kim, M. R. Ford, **L. Thrane**, G. H. Karunamuni, M. M. Sheehan, A. Chowdhury, C. A. Gillespie, A. M. Rollins, **M. W. Jenkins**, M. Watanabe, **S. M. Ford**"
+  venue: "Alcoholism: Clinical and Experimental Research"
+  year: 2021
+  doi: "10.1111/acer.14511"
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 65
+  title: "Folic acid prevents functional and structural heart defects induced by prenatal ethanol exposure"
+  authors: "**S. M. Ford**, C. J. Pedersen, M. R. Ford, J. W. Kim, G. H. Karunamuni, **M. T. McPheeters**, S. Jawaid, **M. W. Jenkins**, A. M. Rollins, M. Watanabe"
+  venue: "Am J Physiol Heart Circ Physiol"
+  year: 2021
+  doi: "10.1152/ajpheart.00817.2020"
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 64
+  title: "NADPH diaphorase detects S-nitrosylated proteins in aldehyde-treated biological tissues"
+  authors: "**J. M. Seckler**, J. Shen, T. H. J. Lewis, M. Abdulameer, K. Zaman, L. A. Palmer, J. N. Bates, **M. W. Jenkins**, S. J. Lewis"
+  venue: "Nat. Sci. Rep"
+  year: 2020
+  doi: ""
+  pmid: ""
+  pillar: null
+  program: ""
+  topic: "Pharmacology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 63
+  title: "Genetically encoded calcium indicators for in situ functional studies of corneal nerves"
+  authors: "**M. T. McPheeters**, B. J. Blackburn, W. J. Dupps, A. M. Rollins, **M. W. Jenkins**"
+  venue: "Investigative Ophthalmology & Visual Science"
+  year: 2020
+  doi: "10.1167/iovs.61.13.10"
+  pmid: ""
+  pillar: Imaging
+  program: "3D calcium imaging"
+  topic: "Corneal nerve calcium imaging"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 62
+  title: "Three-dimensional alignment of microvasculature and cardiomyocytes in the developing ventricle"
+  authors: "**M. Lapierre-Landry**, H. Kolesova, **Y. Liu**, M. Watanabe, **M. W. Jenkins**"
+  venue: "Nat. Sci. Rep"
+  year: 2020
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "3D & slide-free microscopy"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 61
+  title: "Semi-automated shear stress measurements in developing embryonic hearts"
+  authors: "**S. Elahi**, B. J. Blackburn, **M. Lapierre-Landry**, S. Gu, A. M. Rollins, **M. W. Jenkins**"
+  venue: "Biomedical Optics Express"
+  year: 2020
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 60
+  title: "Intra-cardiac radiofrequency ablation in living swine guided by polarization-sensitive optical coherence tomography"
+  authors: "X. Zhao, O. Kilinc, C. Blumenthal, D. Dosluoglu, **M. W. Jenkins**, C. Snyder, M. Arruda, A. M. Rollins"
+  venue: "J. Biomed. Opt"
+  year: 2020
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 59
+  title: "Identifying the role of block length in neural heat block to reduce temperatures during infrared neural inhibition"
+  authors: "J. B. Ford, M. Ganguly, M. E. Poorman, W. A. Grissom, **M. W. Jenkins**, H. J. Chiel, E. D. Jansen"
+  venue: "Lasers in Surgery and Medicine"
+  year: 2020
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 58
+  title: "Voltage-gated potassium channels are critical for infrared inhibition of action potentials: an experimental study"
+  authors: "M Ganguly, **J. Zhuo**, **M. T. McPheeters**, **M. W. Jenkins**, H. J. Chiel, E. D. Jansen"
+  venue: "Neurophotonics"
+  year: 2019
+  doi: "10.1117/1.NPh.6.4.040501"
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 57
+  title: "Imaging of the atrioventricular nodal conduction tissue in porcine hearts using optical coherence tomography"
+  authors: "O. U. Kilinc, X. Zhao, **M. W. Jenkins**, C. S. Snyder, A. M. Rollins"
+  venue: "J Innov Cardiac Rhythm Management"
+  year: 2019
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 56
+  title: "A Review of Structural and Biomechanical Changes in Cornea in Aging, Disease, and Photochemical Crosslinking"
+  authors: "B. J. Blackburn, **M. W. Jenkins**, A. M. Rollins, W. J. Dupps"
+  venue: "Frontiers in Bioengineering and Biotechnology"
+  year: 2019
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Corneal biomechanics (OCT)"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 55
+  title: "Thermal block of action potentials is primarily due to voltage-dependent potassium currents: a modeling study"
+  authors: "M. Ganguly, **M. W. Jenkins**, E. D. Jansen, H. J. Chiel"
+  venue: "Journal of Neural Engineering"
+  year: 2019
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 54
+  title: "SLIME: robust, high-speed 3D microvascular mapping"
+  authors: "**Y. Liu**, M. C. G. Broberg, M. Watanabe, A. M. Rollins, **M. W. Jenkins**"
+  venue: "Scientific Reports"
+  year: 2019
+  doi: "10.1038/s41598-018-37313-z"
+  pmid: ""
+  pillar: Imaging
+  program: "3D whole-mount imaging"
+  topic: "3D & slide-free microscopy"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 53
+  title: "Noninvasive assessment of corneal crosslinking with phase-correlation optical coherence tomography"
+  authors: "B. J. Blackburn, S. Gu, M. R. Ford, V. de Stefano, **M. W. Jenkins**, W. J. Dupps, A. M. Rollins"
+  venue: "Investigative Ophthalmology & Visual Science"
+  year: 2019
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Corneal biomechanics (OCT)"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 52
+  title: "Adamts10 inactivation in mice leads to persistence of ocular microfibrils subsequent to reduced fibrillin-2 cleavage"
+  authors: "L. W. Wang, W. E. Kutz, T. J. Mead, L. C. Beene, S. Singh, **M. W. Jenkins**, D. P. Reinhardt, S. S. Apte"
+  venue: "Matrix Biology"
+  year: 2019
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Developmental biology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 51
+  title: "Integrated RFA/PSOCT catheter for real-time guidance of cardiac radio-frequency ablation"
+  authors: "X. Zhao, X. Fu, C. Blumenthal, **Y. T. Wang**, **M. W. Jenkins**, C. Snyder, M. Arruda, A. M. Rollins"
+  venue: "Biomedical Optics Express"
+  year: 2018
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: "Featured in Physics World (“Integrated catheter improves accuracy of heart treatment”) https://physicsworld.com/a/integrated-catheter-improves-accuracy-of-heart-treatment/"
+- id: 50
+  title: "Complex regression Doppler OCT"
+  authors: "**S. Elahi**, S. Gu, **L. Thrane**, A. M. Rollins, **M. W. Jenkins**"
+  venue: "Journal of Biomedical Optics"
+  year: 2018
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 49
+  title: "A review of optical pacing with infrared light"
+  authors: "**S. M. Ford**, M. Watanabe, **M. W. Jenkins**"
+  venue: "Journal of Neural Engineering"
+  year: 2018
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Optical pacing & cardiac infrared control"
+  lab_led: true
+  featured: false
+  note: "Invited paper"
+- id: 48
+  title: "Removing vessel constriction on the embryonic heart results in changes in valve gene expression, morphology, and hemodynamics"
+  authors: "V. Menon, J. F. Eberth, L. Junor, A. J. Potts, M. Belhaj, D. J. Dipette, **M. W. Jenkins**, J. D. Potts"
+  venue: "Developmental Dynamics"
+  year: 2018
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 47
+  title: "An infrared optical pacing system for high-throughput screening of cardiac electrophysiology for human cardiomyocytes"
+  authors: "**M. T. McPheeters**, **Y. T. Wang**, **M. W. Jenkins**, K. R. Laurita"
+  venue: "PLoS One"
+  year: 2017
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Optical pacing & cardiac infrared control"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 46
+  title: "Supplementation with the methyl donor betaine prevents congenital defects induced by prenatal alcohol exposure"
+  authors: "G. Karunamuni, M. M. Sheehan, Y. Doughman, S. Gu, J. Sun, Y. Li, J. P. Strainic, A. M. Rollins, **M. W. Jenkins**, M. Watanabe"
+  venue: "Alcoholism: Clinical and Experimental Research"
+  year: 2017
+  doi: "10.1111/acer.13495"
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 45
+  title: "Complex decorrelation averaging in optical coherence tomography: A way to reduce the effect of multiple scattering and improve image contrast in dynamic scattering medium"
+  authors: "**L. Thrane**, S. Gu, B. J. Blackburn, K. V. Damodaran, A. M. Rollins, **M. W. Jenkins**"
+  venue: "Optics Letters"
+  year: 2017
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "OCT methods"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 44
+  title: "Selective inhibition of small-diameter axons using infrared light"
+  authors: "**E. H. Lothet**, K. M. Shaw, H. Lu, **J. Zhuo**, **Y. T. Wang**, S. Gu, D. B. Stolz, E. D. Jansen, C. C. Horn, H. J. Chiel, **M. W. Jenkins**"
+  venue: "Scientific Reports"
+  year: 2017
+  doi: "10.1038/s41598-017-03374-9"
+  pmid: "28607402"
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: true
+  featured: true
+  note: ""
+- id: 43
+  title: "Embryonic aortic arch hemodynamics are a functional biomarker for ethanol-induced congenital heart defects"
+  authors: "L. M. Peterson, S. Gu, G. Karunamuni, **M. W. Jenkins**, M. Watanabe, A. M. Rollins"
+  venue: "Biomedical Optics Express"
+  year: 2017
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: "Invited paper"
+- id: 42
+  title: "Increased regurgitant flow causes endocardial cushion defects in an avian embryonic model of congenital heart disease"
+  authors: "**S. M. Ford**, **M. T. McPheeters**, **Y. T. Wang**, P. Ma, S. Gu, J. Strainic, C. Snyder, A. M. Rollins, M. Watanabe, **M. W. Jenkins**"
+  venue: "Congenit Heart Dis"
+  year: 2017
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 41
+  title: "Cardiac Malformations in EMILIN2 Deficient Mice"
+  authors: "A. Guggilam, D. Sannaningaiah, Y. Gong, J. Grondolsky, M. Huang, H. Nie, **E. C. Davis. Y. Liu**, **M. W. Jenkins**, J. P. Strainic, J. Hoover-Plow"
+  venue: "Int J Cardiovasc Res"
+  year: 2016
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Developmental biology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 40
+  title: "Volumetric optical mapping in early embryonic hearts using light-sheet microscopy"
+  authors: "P. Ma, D. C. Chan, S. Gu, M. Watanabe, **M. W. Jenkins**, A. M. Rollins"
+  venue: "Biomedical Optics Express"
+  year: 2016
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: "Journal cover article"
+- id: 39
+  title: "Infrared inhibition of embryonic hearts"
+  authors: "**Y. T. Wang**, A. M. Rollins, **M. W. Jenkins**"
+  venue: "J. Biomed. Opt"
+  year: 2016
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Optical pacing & cardiac infrared control"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 38
+  title: "Impaired ADAMTS9 secretion: A potential mechanism for eye defects in Peters Plus Syndrome"
+  authors: "J. Dubail, D. Vasudevan, L. W. Wang, S. E. Earp, **M. W. Jenkins**, R. S. Haltiwanger, S. S. Apte"
+  venue: "Scientific Reports"
+  year: 2016
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Developmental biology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 37
+  title: "Cardiac neural crest ablation results in early endocardial cushion and hemodynamic flow abnormalities"
+  authors: "P. Ma, S. Gu, G. Karunamuni, **M. W. Jenkins**, M. Watanabe, A. M. Rollins"
+  venue: "Am J Physiol Heart Circ Physiol"
+  year: 2016
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 36
+  title: "CUG-BP, Elav-like family member 1 (CELF1) is required in embryonic heart for normal myofibrillogenesis, morphogenesis and contractile function"
+  authors: "Y. Blech-Hermoni, **M. W. Jenkins**, O. Wessely, A. N. Ladd"
+  venue: "Developmental Dynamics"
+  year: 2016
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Developmental biology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 35
+  title: "Probing the electrophysiology of the developing heart"
+  authors: "M. Watanabe, A. M. Rollins, L. Polo-Parada, P. Ma, S. Gu, **M. W. Jenkins**"
+  venue: "Journal of Cardiovascular Development and Disease"
+  year: 2016
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: true
+  featured: false
+  note: "Invited paper"
+- id: 34
+  title: "Muscleblind-like 1 is required for normal heart valve development in vivo"
+  authors: "R. J. Coram, S. J. Stillwagon, A. Guggilam, **M. W. Jenkins**, M. S. Swanson, A. N. Ladd"
+  venue: "BMC Developmental Biology"
+  year: 2015
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Developmental biology collaborations"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 33
+  title: "3-D Stent Detection in Intravascular OCT Using a Bayesian Network and Graph Search"
+  authors: "Z. Wang, **M. W. Jenkins**, G. C. Linderman, H. G. Bezerra, Y. Fujino, M. A. Costa, D. L. Wilson, A. M. Rollins"
+  venue: "IEEE Transactions on Medical Imaging"
+  year: 2015
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 32
+  title: "Mapping conduction velocity of early embryonic hearts with a robust fitting algorithm"
+  authors: "S. Gu, **Y. T. Wang**, P. Ma, A. A. Werdich, A. M. Rollins, **M. W. Jenkins**"
+  venue: "Biomedical Optics Express"
+  year: 2015
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 31
+  title: "Miniature forward-viewing common-path OCT probe for imaging the renal pelvis"
+  authors: "X. Fu, D. Patel, H. Zhu, G. MacLennan, **Y. T. Wang**, **M. W. Jenkins**, A. M. Rollins"
+  venue: "Biomedical Optics Express"
+  year: 2015
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 30
+  title: "Using optical coherence tomography to rapidly phenotype and quantify congenital heart defects associated with prenatal alcohol exposure"
+  authors: "G. H. Karunamuni, S. Gu, Y. Q. Doughman, A. I. Noonan, A. M. Rollins, **M. W. Jenkins**, M. Watanabe, “Using optical coherence tomography to rapidly phenotype, quantify congenital heart defects associated with prenatal alcohol exposure, Dev Dyn 244(4), 607-18 (2015)"
+  venue: "Developmental Dynamics"
+  year: 2015
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 29
+  title: "Optical Coherence Tomography Imaging of the Patent Ductus Arteriosus:  First Known Uses in Congenital Heart Disease"
+  authors: "J. Hill, G. Mahadevaiah, **M. Jenkins**"
+  venue: "Catheterization and Cardiovascular Interventions"
+  year: 2015
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 28
+  title: "Connecting teratogen-induced congenital heart defects to neural crest cells and their effect on cardiac function"
+  authors: "G. H. Karunamuni, P. Ma, S. Gu, A. M. Rollins, **M. W. Jenkins**, M. Watanabe"
+  venue: "Birth Defects Research Part C: Embryo Today"
+  year: 2014
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 27
+  title: "Capturing structure and function in an embryonic heart with Biophotonic tools"
+  authors: "G. Karunamuni, S. Gu, **M. W. Jenkins**, L. Peterson, P. Ma, **Y. Wang**, A. M. Rollins, M. Watanabe."
+  venue: "Frontiers in Physiology"
+  year: 2014
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 26
+  title: "Fiber-optic catheter-based polarization-sensitive OCT for radio-frequency ablation monitoring"
+  authors: "X. Fu, Z. Wang, H. Wang, **Y. T. Wang**, **M. W. Jenkins**, A. M. Rollins"
+  venue: "Optics Letters"
+  year: 2014
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 25
+  title: "Alternating current and infrared produce an onset-free reversible nerve block"
+  authors: "**E. H. Lothet**, K. L. Kilgore, N. Bhadra, N. Bhadra, T. Vrabec, **Y. T. Wang**, E. D. Jansen, **M. W. Jenkins**, H. J. Chiel"
+  venue: "Neurophoton"
+  year: 2014
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 24
+  title: "Three-dimensional correction of conduction velocity in the embryonic heart using integrated optical mapping and optical coherence tomography"
+  authors: "P. Ma, **Y. T. Wang**, S. Gu, M. Watanabe, **M. W. Jenkins**, A. M. Rollins"
+  venue: "J. Biomed. Opt"
+  year: 2014
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 23
+  title: "Optical Stimulation Enables Paced Electrophysiological Studies in Embryonic Hearts"
+  authors: "**Y. T. Wang**, S. Gu, P. Ma, M. Watanabe, A. M. Rollins, **M. W. Jenkins**"
+  venue: "Biomed. Opt. Exp"
+  year: 2014
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Optical pacing & cardiac infrared control"
+  lab_led: true
+  featured: false
+  note: ""
+- id: 22
+  title: "Orientation-Independent Rapid Pulsatile Flow Measurement using Doppler OCT"
+  authors: "L. M. Peterson, S. Gu, **M. W. Jenkins**, A. M. Rollins"
+  venue: "Biomed. Opt. Exp"
+  year: 2014
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 21
+  title: "Ethanol exposure alters early cardiac function in the looping heart: a mechanism for congenital heart defects?"
+  authors: "G. Karunamuni, S. Gu, Y. Q. Doughman, L. M. Peterson, K. Mai, Q. McHale, **M. W. Jenkins**, K. K. Linask, A. M. Rollins, M. Watanabe"
+  venue: "Am. J. Physiol. Heart Circ"
+  year: 2014
+  doi: "10.1152/ajpheart.00600.2013"
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: "The article was featured on the AJP website and AJP is featuring a podcast with the authors."
+- id: 20
+  title: "Transient and selective suppression of neural activity with infrared light"
+  authors: "A. R. Duke, **M. W. Jenkins**, H. Lu, J. M. McManus, H. J. Chiel, E. Duco Jansen"
+  venue: "Sci. Rep"
+  year: 2013
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: false
+  featured: false
+  note: "The article was highlighted in The Latest Science (www.thelatestscience.com) (cat: Neurosci.)"
+- id: 19
+  title: "Optical pacing of the adult rabbit heart"
+  authors: "**M. W. Jenkins**, **Y. T. Wang**, Y. Q. Doughman, M. Watanabe Y. Cheng, A. M. Rollins"
+  venue: "Biomedical Optics Express"
+  year: 2013
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Optical pacing & cardiac infrared control"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 18
+  title: "4-D shear stress maps of the developing heart using Doppler optical coherence tomography"
+  authors: "L. M. Peterson, **M. W. Jenkins**, S. Gu, L. Barwick, Y. Doughman, M. Watanabe, A. M. Rollins"
+  venue: "Biomedical Optics Express"
+  year: 2012
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: "The article was mentioned in the following major news arenas Science Daily and  EurekaAlert. The publisher (OSA) featured a press release on their website."
+- id: 17
+  title: "Spatial and temporal variability in response to hybrid electro-optical stimulation"
+  authors: "A. R. Duke, H. Lu, **M. W. Jenkins**, E. D. Jansen, H. J. Chiel"
+  venue: "Journal of Neural Engineering"
+  year: 2012
+  doi: ""
+  pmid: ""
+  pillar: Therapy
+  program: ""
+  topic: "Infrared neural inhibition"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 16
+  title: "Longitudinal Imaging of Heart Development with Optical Coherence Tomography"
+  authors: "**M. W. Jenkins**, M. Watanabe, A. M. Rollins"
+  venue: "IEEE Journal of Selected Topics in Quantum Electronics"
+  year: 2012
+  doi: "10.1109/JSTQE.2011.2166060"
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: "Journal Cover Article"
+- id: 15
+  title: "Optical Coherence Tomography Captures Rapid Hemodynamic Responses to Acute Hypoxia in The Cardiovascular System of Early Embryos"
+  authors: "S. Gu, **M. W. Jenkins**, L. M. Peterson, Y-Q. Doughman, A. M. Rollins, M. Watanabe"
+  venue: "Developmental Dynamics"
+  year: 2012
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 14
+  title: "Motion artifacts associated with in vivo endoscopic OCT images of the esophagus"
+  authors: "W. Kang, H. Wang, Z. Wang, **M. W. Jenkins**, G. A. Isenberg, A. Chak, A. M. Rollins"
+  venue: "Optics Express"
+  year: 2011
+  doi: "10.1364/OE.19.020722"
+  pmid: "21997082"
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 13
+  title: "Blood flow dynamics of one cardiac cycle and relationship to mechanotransduction and trabeculation during heart looping"
+  authors: "B. Garita, **M. W. Jenkins**, M. Han, C. Zhou, M. VanAuker, S. H. Seeholzer, C. Zhou, A. M. Rollins, M. Watanabe, J. G. Fujimoto, K. K. Linask"
+  venue: "Am J Physiol Heart Circ Physiol"
+  year: 2011
+  doi: ""
+  pmid: "21239637"
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: "Feature of the Week: 1/15/11: Optical Coherence Tomography News (Jan 15 2011)"
+- id: 12
+  title: "Intracoronary optical coherence tomography, basic theory and image acquisition techniques"
+  authors: "F. Prati, **M. W. Jenkins**, A. Di Giorgio, A. Rollins"
+  venue: "The International Journal of Cardiovascular Imaging (formerly Cardiac Imaging)"
+  year: 2011
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 11
+  title: "Measuring hemodynamics in the developing heart tube with 4-D gated Doppler OCT"
+  authors: "**M. W. Jenkins**, L. M. Peterson, S. Gu, M. Gargesha, D. L. Wilson, M. Watanabe, A. M. Rollins"
+  venue: "Journal of Biomedical Optics"
+  year: 2010
+  doi: ""
+  pmid: "21198196"
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 10
+  title: "Optical pacing of the embryonic heart"
+  authors: "**M. W. Jenkins**, A. R. Duke, S. Gu, H. J. Chiel, H. Fujioka, M. Watanabe, E. D. Duco, A. M. Rollins"
+  venue: "Nature Photonics"
+  year: 2010
+  doi: ""
+  pmid: "21423854"
+  pillar: Therapy
+  program: ""
+  topic: "Optical pacing & cardiac infrared control"
+  lab_led: false
+  featured: true
+  note: "Covered by Scientific American, New Scientist, Popular Science, JAMA, MSNBC and others"
+- id: 9
+  title: "Endoscopically guided spectral-domain OCT with double-balloon catheters"
+  authors: "W. Kang, H. Wang, Y. Pan, **M. W. Jenkins**, G. A. Isenberg, A. Chak, M. Atkinson, D. Agrawal, Z. Hu, A. M. Rollins"
+  venue: "Optics Express"
+  year: 2010
+  doi: ""
+  pmid: "20721123"
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 8
+  title: "High temporal resolution OCT using image-based retrospective gating"
+  authors: "M. Gargesha, **M. W. Jenkins**, D. L. Wilson, A. M. Rollins"
+  venue: "Optics Express"
+  year: 2009
+  doi: ""
+  pmid: "19550478"
+  pillar: Imaging
+  program: "Image processing & AI"
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: "Featured in Nature Photonics from the our choice from recent literature section (vol. 3 no. 8 426-427 2009) and on the OCT News website.; Feature of the Week: 7/11/09: Optical Coherence Tomography News (Jul 11 2009); Our choice from the recent literature, Nature Photonics 3, 426-427 (2009)"
+- id: 7
+  title: "Denoising and 4D visualization of OCT images"
+  authors: "M. Gargesha, **M. W. Jenkins**, A. M. Rollins, D. L. Wilson"
+  venue: "Optics Express"
+  year: 2008
+  doi: ""
+  pmid: "18679509"
+  pillar: Imaging
+  program: "Image processing & AI"
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 6
+  title: "A combined multiple SLED broadband light source at 1300 nm for high resolution optical coherence tomography"
+  authors: "H. Wang, **M. W. Jenkins**, A. M. Rollins"
+  venue: "Optics Communications"
+  year: 2008
+  doi: ""
+  pmid: ""
+  pillar: Imaging
+  program: ""
+  topic: "OCT methods"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 5
+  title: "In vivo imaging of the embryonic heart using gated optical coherence tomography"
+  authors: "**M. W. Jenkins**, O. Q. Chughtai, A. N. Basavanhally, M. Watanabe, A. M. Rollins"
+  venue: "Journal of Biomedical Optics"
+  year: 2007
+  doi: ""
+  pmid: "17614708"
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 4
+  title: "Ultrahigh-speed optical coherence tomography imaging and visualization of the embryonic avian heart using a buffered Fourier domain mode locked laser"
+  authors: "**M. W. Jenkins**, D. C. Adler, M. Gargesha, R. Huber, F. Rothenberg, J. Belding, M. Watanabe, D. L. Wilson, J. G. Fujimoto, A. M. Rollins"
+  venue: "Optics Express"
+  year: 2007
+  doi: ""
+  pmid: "19546930"
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 3
+  title: "Phenotyping transgenic embryonic murine hearts using optical coherence tomography"
+  authors: "**M. W. Jenkins**, P. Patel, H. Deng, M. M. Montano, M. Watanabe, A. M. Rollins"
+  venue: "Applied Optics"
+  year: 2007
+  doi: ""
+  pmid: "17356621"
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 2
+  title: "4D Embryonic Cardiography using Gated Optical Coherence Tomography"
+  authors: "**M. W. Jenkins**, F. Rothenberg, D. Roy, V. P. Nikolski, Z. Hu, M. Watanabe, D. L. Wilson, I. R. Efimov, A. M. Rollins"
+  venue: "Optics Express"
+  year: 2006
+  doi: ""
+  pmid: "19503392"
+  pillar: Imaging
+  program: ""
+  topic: "Embryonic heart imaging & function"
+  lab_led: false
+  featured: false
+  note: ""
+- id: 1
+  title: "Optical Coherence Tomography Imaging of the Purkinje Network"
+  authors: "**M. Jenkins**, R. S. Wade, A. M. Rollins, I. R. Efimov"
+  venue: "Journal of Cardiovascular Electrophysiology"
+  year: 2005
+  doi: ""
+  pmid: "15877631"
+  pillar: Imaging
+  program: ""
+  topic: "Clinical & catheter OCT"
+  lab_led: false
+  featured: false
+  note: ""

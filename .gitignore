@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Local drafts, reference mockups, and raw source folders (deployed copies live in public/assets/)
+design-previews/
+Direction 2*
+People photos/
+figures/
+808-light-labs-handoff.md
+ASSETS_TODO.md
+GITHUB_ORG_README.md
