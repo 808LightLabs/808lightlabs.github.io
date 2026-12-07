@@ -205,10 +205,10 @@ imaging:
     chip_fg: "#5B21B6"
     line: Representing 2D images, 3D scenes and moving subjects as Gaussians, fast to render and explorable from any angle.
     body: >-
-      We develop real-time 2D image-to-Gaussian conversion with Gaussifier, 4D Gaussian splatting for moving subjects,
-      and the multi-camera rigs to capture them. Alongside medical education and digital pathology, we are expanding
-      these representations for microscopy. This technology is being commercialized through our lab's startup,
-      OpsiClear.
+      This work is driven by Dr. Yehe Liu—co-founder and CEO of OpsiClear alongside Dr. Jenkins—and is carried out
+      primarily at OpsiClear in collaboration with the lab. Together we develop real-time 2D image-to-Gaussian
+      conversion with Gaussifier, 4D Gaussian splatting for moving subjects, and synchronized multi-camera rigs to
+      capture them, spanning medical education, digital pathology, and microscopy.
     list_head: WHAT WE'VE BUILT
     items:
       - kind: Software
