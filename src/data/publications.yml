@@ -664,10 +664,10 @@
 - id: 62
   title: "Three-dimensional alignment of microvasculature and cardiomyocytes in the developing ventricle"
   authors: "**M. Lapierre-Landry**, H. Kolesova, **Y. Liu**, M. Watanabe, **M. W. Jenkins**"
-  venue: "Nat. Sci. Rep"
+  venue: "Scientific Reports"
   year: 2020
-  doi: ""
-  pmid: ""
+  doi: "10.1038/s41598-020-71816-y"
+  pmid: "32917915"
   pillar: Imaging
   program: "3D whole-mount imaging"
   topic: "3D & slide-free microscopy"

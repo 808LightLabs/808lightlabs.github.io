@@ -403,6 +403,21 @@ imaging:
         credit: Lu et al., The Ocular Surface 2026
         credit_url: https://doi.org/10.1016/j.jtos.2026.09.001
         license: License confirmation pending
+      - type: video
+        src: /assets/media/imaging/slime-coronary-vessels.mp4
+        poster: /assets/media/imaging/slime-coronary-vessels-poster.jpg
+        alt: >-
+          Composite 3D whole-mount imaging movie acquired with SLIME showing coronary microvasculature in the
+          developing ventricle: heart schematic with region of interest, Base-Apex and Endo-Epi helix angle diagram,
+          orientation color wheel, animated front-view depth sweep through the myocardium, and side-view cross-section.
+        caption: >-
+          Whole-mount 3D imaging of coronary microvasculature in the developing heart acquired with SLIME: sweeping
+          through the thickness of the myocardium (Front view) and in cross-section (Side view) reveals how coronary
+          vessel orientation (αH) rotates continuously from epicardium to endocardium.
+        credit: Lapierre-Landry et al., Scientific Reports 2020
+        credit_url: https://doi.org/10.1038/s41598-020-71816-y
+        license: CC BY 4.0
+        license_url: https://creativecommons.org/licenses/by/4.0/
     papers:
       - title: Multiplexed 3D virtual histology enables in situ mapping of meibomian gland innervation
         venue: The Ocular Surface
@@ -416,6 +431,10 @@ imaging:
         venue: Biomedical Optics Express
         year: 2021
         doi: 10.1364/BOE.440292
+      - title: Three-dimensional alignment of microvasculature and cardiomyocytes in the developing ventricle
+        venue: Scientific Reports
+        year: 2020
+        doi: 10.1038/s41598-020-71816-y
 
   - id: calcium-imaging
     num: "04"
