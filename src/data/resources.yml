@@ -137,6 +137,7 @@ facilities:
       School of Medicine core facility offering cleared-tissue & lattice light-sheet, STED super-resolution,
       confocal, whole-slide scanning, and spatial-omics platforms (10x Xenium & Bruker CosMx).
     links:
+      - { label: somlmic.com, url: "https://www.somlmic.com/" }
       - { label: CWRU Core Page, url: "https://case.edu/research/resources-facilities/core-research-facilities/light-microscopy-imaging-core" }
       - { label: Equipment & iLab, url: "https://cwru.corefacilities.org/sc/4215/light-microscopy-imaging-core/?tab=equipment" }
 
