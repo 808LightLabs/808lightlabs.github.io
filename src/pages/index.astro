@@ -6,13 +6,19 @@ const publications = loadYaml<Publication[]>('publications.yml');
 const featuredPapers = publications.filter((p) => p.featured && p.year >= 2026);
 ---
 
-<BaseLayout title="808 Light Labs — Light for therapy and imaging" current="/" darkroom={true}>
+<BaseLayout
+  title="808 Light Labs — Jenkins & Moffitt Labs at CWRU"
+  description="808 Light Labs (the Jenkins & Moffitt labs at Case Western Reserve University, Biomedical Engineering) — Light for therapy and imaging."
+  current="/"
+  darkroom={true}
+>
   <main>
     <section class="wrap--wide hero">
       <div class="hero-glow" aria-hidden="true">
         <img src="/assets/logo-808.svg" alt="" />
       </div>
       <div class="hero-text">
+        <span class="kicker hero-kicker">THE JENKINS &amp; MOFFITT LABS · CWRU BIOMEDICAL ENGINEERING</span>
         <h1>
           Light that heals.<br />
           <span>Light that reveals.</span>
@@ -22,6 +28,19 @@ const featuredPapers = publications.filter((p) => p.featured && p.year >= 2026);
           biology across dimensions, from 2D spatial gene maps to 3D and 4D views of whole embryos and single nerve
           endings.
         </p>
+        <div class="hero-byline">
+          <div class="hero-avatars">
+            <img src="/assets/people/michael-jenkins.jpg" alt="Dr. Michael W. Jenkins" />
+            <img src="/assets/people/michael-moffitt.jpg" alt="Dr. Michael A. Moffitt" />
+          </div>
+          <div class="hero-byline-copy">
+            <span>
+              Led by <a href="/people/"><strong>Dr. Michael W. Jenkins</strong></a> and{' '}
+              <a href="/people/"><strong>Dr. Michael A. Moffitt</strong></a>
+            </span>
+            <a class="hero-team-link" href="/people/">Meet the team →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -172,8 +191,65 @@ const featuredPapers = publications.filter((p) => p.featured && p.year >= 2026);
     max-width: 760px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    padding-top: 80px;
+    gap: 24px;
+    padding-top: 56px;
+  }
+
+  .hero-kicker {
+    color: var(--dr-text-3);
+  }
+
+  .hero-byline {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    padding-top: 22px;
+    border-top: 1px solid var(--dr-line);
+    max-width: 600px;
+  }
+
+  .hero-avatars {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .hero-avatars img {
+    width: 42px;
+    height: 50px;
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: center 22%;
+    border: 1px solid #2A2736;
+  }
+
+  .hero-byline-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--dr-text-2);
+  }
+
+  .hero-byline-copy a {
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+
+  .hero-byline-copy a:hover {
+    text-decoration: underline;
+  }
+
+  .hero-team-link {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--dr-text-3) !important;
+  }
+
+  .hero-team-link:hover {
+    color: #FFFFFF !important;
   }
 
   .hero h1 {
